@@ -15,3 +15,32 @@ $$;
 
 revoke all on function public.get_my_answered_questions(integer) from public;
 grant execute on function public.get_my_answered_questions(integer) to authenticated;
+
+
+-- Chấm đáp án khi người chơi luyện lại câu đã từng trả lời.
+-- Không đọc lựa chọn cũ, không ghi đè lịch sử và không cộng điểm lần nữa.
+create or replace function public.check_answer(p_question_id text, p_selected_option text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare v_correct text[]; v_is_correct boolean;
+begin
+  if auth.uid() is null then raise exception 'Chưa nhận diện được người chơi.'; end if;
+  if p_selected_option not in ('A','B','C','D','E') then raise exception 'Đáp án không hợp lệ.'; end if;
+  select correct_options into v_correct
+  from public.question_key where question_id = p_question_id;
+  if v_correct is null then raise exception 'Không tìm thấy câu hỏi hoặc đáp án.'; end if;
+  v_is_correct := p_selected_option = any(v_correct);
+  return jsonb_build_object(
+    'is_correct', v_is_correct,
+    'correct_options', v_correct,
+    'already_answered', false,
+    'previous_option', null
+  );
+end;
+$$;
+
+revoke all on function public.check_answer(text,text) from public;
+grant execute on function public.check_answer(text,text) to authenticated;
