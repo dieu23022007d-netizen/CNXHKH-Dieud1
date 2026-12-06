@@ -81,3 +81,15 @@
 @keyframes celebration-pop{0%{transform:translateY(-18px) scale(.6);opacity:0}18%{transform:translateY(0) scale(1.08);opacity:1}35%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
 @keyframes wrong-shake{0%{transform:scale(.4) rotate(-8deg);opacity:0}25%{transform:scale(1.12) rotate(5deg);opacity:1}45%{transform:scale(1) rotate(-3deg)}65%{transform:rotate(2deg)}100%{transform:scale(.96);opacity:0}}
 @media(prefers-reduced-motion:reduce){.firework i,.celebration-message,.wrong-message{animation-duration:.01ms}}
+
+
+/* Three large, sequential fireworks across the whole viewport */
+.answer-celebration.celebrate-win{position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;background:rgba(8,17,38,.12);overflow:hidden;pointer-events:none}
+.celebrate-win .firework{position:absolute;width:0;height:0}
+.celebrate-win .firework-core{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 22px 12px #fff,0 0 48px 22px #ffd166;opacity:0;animation:firework-flash .85s var(--burst-delay) ease-out both}
+.celebrate-win .firework i{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:hsl(var(--hue),100%,62%);box-shadow:0 0 10px 3px hsl(var(--hue),100%,68%);opacity:0;animation:firework-burst 1.75s var(--particle-delay) cubic-bezier(.12,.7,.25,1) forwards}
+.celebrate-win .celebration-message{position:absolute;left:50%;top:68%;transform:translateX(-50%);white-space:nowrap;padding:15px 25px;border-radius:20px;background:#14264d;color:#fff;font-size:clamp(20px,4vw,36px);font-weight:1000;letter-spacing:.5px;text-shadow:0 2px 5px #0005;box-shadow:0 12px 35px #17255477;animation:celebration-pop 2.2s ease both}
+@keyframes firework-burst{0%{transform:translate(0,0) scale(.25);opacity:0}12%{opacity:1}78%{opacity:.95}100%{transform:translate(var(--dx),var(--dy)) scale(.12);opacity:0}}
+@keyframes firework-flash{0%,100%{opacity:0;transform:scale(.1)}15%{opacity:1;transform:scale(1.7)}45%{opacity:.35;transform:scale(2.6)}}
+@media(max-width:600px){.celebrate-win .firework i{width:7px;height:7px}.celebrate-win .celebration-message{top:72%;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.celebrate-win .firework i,.celebrate-win .firework-core,.celebrate-win .celebration-message{animation-duration:.01ms}}
