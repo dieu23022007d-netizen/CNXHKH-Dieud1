@@ -72,42 +72,29 @@ async function answer(q,choice){const buttons=[...document.querySelectorAll('.op
 function celebrateAnswer(correct){
  const old=document.querySelector('.answer-celebration');if(old)old.remove();
  const layer=document.createElement('div');layer.className='answer-celebration '+(correct?'celebrate-win':'celebrate-lose');
- if(correct){
-  const scene=document.createElement('div');scene.className='firework-scene';
-  const runner=document.createElement('div');runner.className='firework-runner';
-  runner.innerHTML='<svg class="runner-art" viewBox="0 0 220 300" role="img" aria-label="Người chạy mang đuốc châm pháo"><defs><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#42a5ff"/><stop offset="1" stop-color="#1744a5"/></linearGradient><linearGradient id="pants" x2="0" y2="1"><stop stop-color="#263b70"/><stop offset="1" stop-color="#101b38"/></linearGradient></defs><ellipse cx="112" cy="288" rx="72" ry="9" fill="#000" opacity=".28"/><g class="runner-back-leg"><path d="M105 183 Q88 216 60 235 L30 259 Q18 270 30 279 L77 271 Q91 266 103 251 L139 219Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><path d="M29 258 Q11 261 9 277 Q8 286 24 287 L66 282 Q78 279 77 269 L48 257Z" fill="#f3f5fa" stroke="#14213d" stroke-width="5"/></g><path d="M91 110 Q121 98 146 119 L163 190 Q133 207 91 192 L75 137Z" fill="url(#shirt)" stroke="#102b68" stroke-width="6"/><path d="M94 187 Q124 180 158 193 L147 239 Q126 253 103 239 L80 215Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><g class="runner-front-leg"><path d="M108 226 Q133 240 150 251 L179 260 Q193 268 183 280 L143 283 Q128 282 116 270 L87 251Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><path d="M174 258 Q195 252 207 265 Q214 277 199 284 L161 289 Q146 289 145 278 L155 264Z" fill="#fff" stroke="#14213d" stroke-width="5"/></g><path d="M91 120 Q72 132 61 156 L48 174 Q41 185 52 191 Q64 196 72 181 L103 151Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><g class="runner-arm"><path d="M137 126 Q153 104 168 82 L178 57 Q181 43 192 47 Q203 51 198 66 L190 103 Q183 127 160 150Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><path d="M185 57 L181 30 L188 9 L195 29 L203 10 L205 36 L212 23 L211 48 L199 62Z" fill="#ff9e22" stroke="#ffe9a2" stroke-width="3"/></g><path d="M91 117 Q76 100 83 83 Q91 66 115 67 Q139 69 143 91 Q146 111 126 123Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><path d="M80 91 Q77 59 108 51 Q140 45 150 72 L141 83 Q120 68 96 87 L88 105Z" fill="#202a42"/><circle cx="124" cy="91" r="4" fill="#1a2438"/><path d="M128 104 Q138 108 144 101" fill="none" stroke="#8c4d37" stroke-width="3" stroke-linecap="round"/></svg>';
-  scene.appendChild(runner);
-  const torch=document.createElement('div');torch.className='firework-torch';torch.textContent='🔥';scene.appendChild(torch);
-  const fuse=document.createElement('div');fuse.className='firework-fuse';scene.appendChild(fuse);
-  const fuseSpark=document.createElement('div');fuseSpark.className='firework-fuse-spark';scene.appendChild(fuseSpark);
-  const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
-  const burst=document.createElement('div');burst.className='egg-burst';
-  const reach=Math.min(window.innerWidth,window.innerHeight)*.43;
-  // Irregular chrysanthemum-style burst: varied angles, lengths and fine trails.
-  let angle=0;
-  for(let n=0;n<78;n++){
-   angle+=(Math.PI*2/78)*(0.72+Math.random()*.56);
-   const ray=document.createElement('i');ray.className='egg-ray';
-   ray.style.setProperty('--angle',(angle*180/Math.PI)+'deg');
-   ray.style.setProperty('--reach',(reach*(.48+Math.random()*.52))+'px');
-   ray.style.setProperty('--ray-delay',(2.68+Math.random()*.24)+'s');
-   ray.style.setProperty('--ray-width',(1.1+Math.random()*2.1)+'px');
-   ray.style.setProperty('--ray-alpha',(.58+Math.random()*.38));
-   burst.appendChild(ray);
-  }
-  for(let n=0;n<38;n++){
-   const star=document.createElement('b');star.className='egg-star';
-   const a=Math.random()*Math.PI*2,radius=reach*(.28+Math.random()*.7);
-   star.style.setProperty('--sx',Math.cos(a)*radius+'px');star.style.setProperty('--sy',Math.sin(a)*radius+'px');
-   star.style.setProperty('--star-delay',(2.82+Math.random()*.65)+'s');burst.appendChild(star);
-  }
-  const heart=document.createElement('div');heart.className='egg-core';burst.appendChild(heart);scene.appendChild(burst);
-  const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
-  layer.appendChild(scene);
- }else{
-  const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);
+ if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),1300);return;}
+ const scene=document.createElement('div');scene.className='firework-scene';
+ const canvas=document.createElement('canvas');canvas.className='firework-canvas';scene.appendChild(canvas);
+ const runner=document.createElement('img');runner.className='firework-runner';runner.src='/ptit-runner.gif';runner.alt='Sinh viên PTIT chạy châm pháo';scene.appendChild(runner);
+ const torch=document.createElement('div');torch.className='firework-torch';torch.textContent='🔥';scene.appendChild(torch);
+ const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
+ const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
+ layer.appendChild(scene);document.body.appendChild(layer);
+ const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,raf=0;
+ const resize=()=>{dpr=Math.min(2,window.devicePixelRatio||1);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
+ resize();window.addEventListener('resize',resize,{passive:true});
+ const particles=[];const bursts=[{t:2850,x:.32,y:.38,n:155,r:1},{t:3550,x:.69,y:.31,n:175,r:.88},{t:4250,x:.51,y:.42,n:265,r:1.22}];
+ let fired=new Set(),startTime=performance.now(),alive=true;
+ function burst(b){for(let i=0;i<b.n;i++){const u=Math.random()*2-1,theta=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),speed=(2.2+Math.random()*4.6)*b.r;particles.push({x:b.x*w,y:b.y*h,z:(Math.random()-.5)*1.8,vx:Math.cos(theta)*s*speed,vy:Math.sin(theta)*s*speed,vz:u*speed,life:1,max:.82+Math.random()*.8,age:0,size:.7+Math.random()*2.1,hue:Math.random()<.78?([38,43,48,52][Math.floor(Math.random()*4)]):[18,28,58][Math.floor(Math.random()*3)],tw:Math.random()*6.28,trail:[]});}}
+ function frame(now){if(!alive)return;const elapsed=now-startTime;ctx.clearRect(0,0,w,h);
+  bursts.forEach((b,i)=>{if(elapsed>=b.t&&!fired.has(i)){fired.add(i);burst(b);}});
+  // Subtle smoke clouds make the bursts feel volumetric rather than flat.
+  particles.forEach(p=>{p.age+=1/60;p.life=Math.max(0,1-p.age/p.max);p.trail.push([p.x,p.y]);if(p.trail.length>5)p.trail.shift();p.x+=p.vx;p.y+=p.vy;p.z+=p.vz*.018;p.vx*=.986;p.vy=p.vy*.986+.028;p.vz*=.986;});
+  for(const p of particles){if(p.life<=0)continue;const perspective=420/(420+p.z*38),x=(p.x-w*.5)*perspective+w*.5,y=(p.y-h*.5)*perspective+h*.5;const alpha=Math.min(1,p.life*1.8);ctx.save();ctx.globalAlpha=alpha*.72;ctx.strokeStyle='hsla('+p.hue+',100%,72%,.9)';ctx.lineWidth=Math.max(.6,p.size*perspective);ctx.shadowBlur=12;ctx.shadowColor='hsla('+p.hue+',100%,60%,.9)';if(p.trail.length>1){ctx.beginPath();p.trail.forEach((pt,j)=>{const q=420/(420+p.z*38);const tx=(pt[0]-w*.5)*q+w*.5,ty=(pt[1]-h*.5)*q+h*.5;j?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty);});ctx.stroke();}ctx.globalAlpha=alpha;ctx.fillStyle=p.age<.18?'#fff8d7':'hsl('+p.hue+',100%,'+(58+Math.sin(p.tw+elapsed*.025)*12)+'%)';ctx.beginPath();ctx.arc(x,y,Math.max(.45,p.size*perspective),0,Math.PI*2);ctx.fill();ctx.restore();}
+  for(let i=particles.length-1;i>=0;i--)if(particles[i].life<=0)particles.splice(i,1);
+  if(elapsed<7200||particles.length){raf=requestAnimationFrame(frame);}else{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();}
  }
- document.body.appendChild(layer);setTimeout(()=>layer.remove(),correct?7200:1300);
+ raf=requestAnimationFrame(frame);setTimeout(()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();},7900);
 }
 function updateStats(){if(!profile)return;$('#answered').textContent=profile.total_answered;$('#correct').textContent=profile.correct_count;$('#score').innerHTML=`${points(profile.correct_count)}<i>/10</i>`;$('#percent').textContent=(profile.total_answered/1299*100).toFixed(1)+'%';$('#progress-fill').style.width=Math.min(100,profile.total_answered/1299*100)+'%';$('#remaining').textContent=`Còn ${Math.max(0,1299-profile.total_answered)} câu`;}
 async function boot(){if(!configured){renderLogin();$('#app').insertAdjacentHTML('beforeend',`<div class="setup-banner"><b>Chưa kết nối cơ sở dữ liệu.</b> Làm theo file README để cấu hình Supabase rồi chạy lại trang.</div>`);return;}supabase=createClient(supabaseUrl,supabaseKey);try{const {data:{session}}=await supabase.auth.getSession();if(session?.user){user=session.user;const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();if(!error&&data){profile=data;renderApp();refreshLeaderboard();startPresence();return;}}}catch(e){console.warn(e)}renderLogin();}
