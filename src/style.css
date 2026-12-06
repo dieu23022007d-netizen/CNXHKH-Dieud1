@@ -69,3 +69,15 @@
 .theory.learning-note{margin-top:9px;padding:11px 13px;border:1px solid #dce7fb;border-radius:12px;background:#f5f8ff}
 .theory.learning-note small{color:#315ac5;font-weight:800}
 .theory.learning-note p{line-height:1.65;color:#34445e}
+
+
+/* Answer reactions: celebratory fireworks and playful wrong-answer toast */
+.answer-celebration{position:fixed;inset:0;z-index:9999;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.firework{position:absolute;width:1px;height:1px}
+.firework i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:2px;background:hsl(var(--hue),95%,58%);box-shadow:0 0 8px hsl(var(--hue),100%,65%);animation:firework-burst 1.15s cubic-bezier(.12,.7,.25,1) forwards}
+.celebration-message{position:absolute;top:16%;padding:13px 22px;border-radius:18px;background:#14264d;color:#fff;font-size:clamp(19px,4vw,34px);font-weight:1000;letter-spacing:.5px;text-shadow:0 2px 5px #0005;box-shadow:0 12px 35px #17255455;animation:celebration-pop 1.5s ease both}
+.wrong-message{padding:18px 28px;border-radius:20px;background:#b42335;color:#fff;font-size:clamp(30px,7vw,58px);font-weight:1000;letter-spacing:1px;box-shadow:0 14px 40px #7f1d1d66;animation:wrong-shake .75s ease both}
+@keyframes firework-burst{0%{transform:translate(0,0) scale(.2);opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.05);opacity:0}}
+@keyframes celebration-pop{0%{transform:translateY(-18px) scale(.6);opacity:0}18%{transform:translateY(0) scale(1.08);opacity:1}35%{transform:scale(1)}85%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes wrong-shake{0%{transform:scale(.4) rotate(-8deg);opacity:0}25%{transform:scale(1.12) rotate(5deg);opacity:1}45%{transform:scale(1) rotate(-3deg)}65%{transform:rotate(2deg)}100%{transform:scale(.96);opacity:0}}
+@media(prefers-reduced-motion:reduce){.firework i,.celebration-message,.wrong-message{animation-duration:.01ms}}
