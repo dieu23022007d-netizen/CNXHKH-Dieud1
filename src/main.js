@@ -73,37 +73,38 @@ function celebrateAnswer(correct){
  const old=document.querySelector('.answer-celebration');if(old)old.remove();
  const layer=document.createElement('div');layer.className='answer-celebration '+(correct?'celebrate-win':'celebrate-lose');
  if(correct){
-  layer.setAttribute('aria-label','Nhân vật chạy vào châm pháo trứng vàng khổng lồ');
   const scene=document.createElement('div');scene.className='firework-scene';
-  const runner=document.createElement('div');runner.className='firework-runner';runner.textContent='🏃‍♂️';scene.appendChild(runner);
+  const runner=document.createElement('div');runner.className='firework-runner';
+  runner.innerHTML='<svg class="runner-art" viewBox="0 0 220 300" role="img" aria-label="Người chạy mang đuốc châm pháo"><defs><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#42a5ff"/><stop offset="1" stop-color="#1744a5"/></linearGradient><linearGradient id="pants" x2="0" y2="1"><stop stop-color="#263b70"/><stop offset="1" stop-color="#101b38"/></linearGradient></defs><ellipse cx="112" cy="288" rx="72" ry="9" fill="#000" opacity=".28"/><g class="runner-back-leg"><path d="M105 183 Q88 216 60 235 L30 259 Q18 270 30 279 L77 271 Q91 266 103 251 L139 219Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><path d="M29 258 Q11 261 9 277 Q8 286 24 287 L66 282 Q78 279 77 269 L48 257Z" fill="#f3f5fa" stroke="#14213d" stroke-width="5"/></g><path d="M91 110 Q121 98 146 119 L163 190 Q133 207 91 192 L75 137Z" fill="url(#shirt)" stroke="#102b68" stroke-width="6"/><path d="M94 187 Q124 180 158 193 L147 239 Q126 253 103 239 L80 215Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><g class="runner-front-leg"><path d="M108 226 Q133 240 150 251 L179 260 Q193 268 183 280 L143 283 Q128 282 116 270 L87 251Z" fill="url(#pants)" stroke="#0b1735" stroke-width="5"/><path d="M174 258 Q195 252 207 265 Q214 277 199 284 L161 289 Q146 289 145 278 L155 264Z" fill="#fff" stroke="#14213d" stroke-width="5"/></g><path d="M91 120 Q72 132 61 156 L48 174 Q41 185 52 191 Q64 196 72 181 L103 151Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><g class="runner-arm"><path d="M137 126 Q153 104 168 82 L178 57 Q181 43 192 47 Q203 51 198 66 L190 103 Q183 127 160 150Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><path d="M185 57 L181 30 L188 9 L195 29 L203 10 L205 36 L212 23 L211 48 L199 62Z" fill="#ff9e22" stroke="#ffe9a2" stroke-width="3"/></g><path d="M91 117 Q76 100 83 83 Q91 66 115 67 Q139 69 143 91 Q146 111 126 123Z" fill="#e8a77f" stroke="#8c4d37" stroke-width="5"/><path d="M80 91 Q77 59 108 51 Q140 45 150 72 L141 83 Q120 68 96 87 L88 105Z" fill="#202a42"/><circle cx="124" cy="91" r="4" fill="#1a2438"/><path d="M128 104 Q138 108 144 101" fill="none" stroke="#8c4d37" stroke-width="3" stroke-linecap="round"/></svg>';
+  scene.appendChild(runner);
   const torch=document.createElement('div');torch.className='firework-torch';torch.textContent='🔥';scene.appendChild(torch);
   const fuse=document.createElement('div');fuse.className='firework-fuse';scene.appendChild(fuse);
   const fuseSpark=document.createElement('div');fuseSpark.className='firework-fuse-spark';scene.appendChild(fuseSpark);
   const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
   const burst=document.createElement('div');burst.className='egg-burst';
-  for(let n=0;n<190;n++){
-   const ray=document.createElement('i');const angle=(360*n)/190+(Math.random()*1.4);
-   const reach=190+Math.random()*145;
-   ray.style.setProperty('--angle',angle+'deg');ray.style.setProperty('--reach',reach+'px');
-   ray.style.setProperty('--ray-delay',(2.45+Math.random()*.28)+'s');
-   ray.style.setProperty('--ray-width',(1.5+Math.random()*2.5)+'px');
-   ray.style.setProperty('--ray-alpha',(.7+Math.random()*.3));
-   ray.className='egg-ray';burst.appendChild(ray);
+  const reach=Math.ceil(Math.max(window.innerWidth,window.innerHeight)*.78);
+  for(let n=0;n<260;n++){
+   const ray=document.createElement('i');ray.className='egg-ray';
+   ray.style.setProperty('--angle',(360*n/260)+'deg');
+   ray.style.setProperty('--reach',(reach*(.76+Math.random()*.3))+'px');
+   ray.style.setProperty('--ray-delay',(2.7+Math.random()*.22)+'s');
+   ray.style.setProperty('--ray-width',(2+Math.random()*3.4)+'px');
+   ray.style.setProperty('--ray-alpha',(.82+Math.random()*.18));
+   burst.appendChild(ray);
   }
-  for(let n=0;n<85;n++){
-   const star=document.createElement('b');const angle=Math.random()*Math.PI*2;const radius=75+Math.random()*260;
+  for(let n=0;n<150;n++){
+   const star=document.createElement('b');star.className='egg-star';
+   const angle=Math.random()*Math.PI*2,radius=80+Math.random()*reach*.85;
    star.style.setProperty('--sx',Math.cos(angle)*radius+'px');star.style.setProperty('--sy',Math.sin(angle)*radius+'px');
-   star.style.setProperty('--star-delay',(2.55+Math.random()*.75)+'s');
-   star.className='egg-star';burst.appendChild(star);
+   star.style.setProperty('--star-delay',(2.8+Math.random()*.8)+'s');burst.appendChild(star);
   }
-  const heart=document.createElement('div');heart.className='egg-core';burst.appendChild(heart);
-  scene.appendChild(burst);
+  const heart=document.createElement('div');heart.className='egg-core';burst.appendChild(heart);scene.appendChild(burst);
   const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
   layer.appendChild(scene);
  }else{
   const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);
  }
- document.body.appendChild(layer);setTimeout(()=>layer.remove(),correct?6500:1300);
+ document.body.appendChild(layer);setTimeout(()=>layer.remove(),correct?7200:1300);
 }
 function updateStats(){if(!profile)return;$('#answered').textContent=profile.total_answered;$('#correct').textContent=profile.correct_count;$('#score').innerHTML=`${points(profile.correct_count)}<i>/10</i>`;$('#percent').textContent=(profile.total_answered/1299*100).toFixed(1)+'%';$('#progress-fill').style.width=Math.min(100,profile.total_answered/1299*100)+'%';$('#remaining').textContent=`Còn ${Math.max(0,1299-profile.total_answered)} câu`;}
 async function boot(){if(!configured){renderLogin();$('#app').insertAdjacentHTML('beforeend',`<div class="setup-banner"><b>Chưa kết nối cơ sở dữ liệu.</b> Làm theo file README để cấu hình Supabase rồi chạy lại trang.</div>`);return;}supabase=createClient(supabaseUrl,supabaseKey);try{const {data:{session}}=await supabase.auth.getSession();if(session?.user){user=session.user;const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();if(!error&&data){profile=data;renderApp();refreshLeaderboard();startPresence();return;}}}catch(e){console.warn(e)}renderLogin();}
