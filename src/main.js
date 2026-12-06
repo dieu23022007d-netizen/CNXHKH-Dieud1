@@ -82,21 +82,24 @@ function celebrateAnswer(correct){
   const fuseSpark=document.createElement('div');fuseSpark.className='firework-fuse-spark';scene.appendChild(fuseSpark);
   const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
   const burst=document.createElement('div');burst.className='egg-burst';
-  const reach=Math.ceil(Math.max(window.innerWidth,window.innerHeight)*.78);
-  for(let n=0;n<110;n++){
+  const reach=Math.min(window.innerWidth,window.innerHeight)*.43;
+  // Irregular chrysanthemum-style burst: varied angles, lengths and fine trails.
+  let angle=0;
+  for(let n=0;n<78;n++){
+   angle+=(Math.PI*2/78)*(0.72+Math.random()*.56);
    const ray=document.createElement('i');ray.className='egg-ray';
-   ray.style.setProperty('--angle',(360*n/110)+'deg');
-   ray.style.setProperty('--reach',(reach*(.76+Math.random()*.3))+'px');
-   ray.style.setProperty('--ray-delay',(2.7+Math.random()*.22)+'s');
-   ray.style.setProperty('--ray-width',(2+Math.random()*3.4)+'px');
-   ray.style.setProperty('--ray-alpha',(.82+Math.random()*.18));
+   ray.style.setProperty('--angle',(angle*180/Math.PI)+'deg');
+   ray.style.setProperty('--reach',(reach*(.48+Math.random()*.52))+'px');
+   ray.style.setProperty('--ray-delay',(2.68+Math.random()*.24)+'s');
+   ray.style.setProperty('--ray-width',(1.1+Math.random()*2.1)+'px');
+   ray.style.setProperty('--ray-alpha',(.58+Math.random()*.38));
    burst.appendChild(ray);
   }
-  for(let n=0;n<55;n++){
+  for(let n=0;n<38;n++){
    const star=document.createElement('b');star.className='egg-star';
-   const angle=Math.random()*Math.PI*2,radius=80+Math.random()*reach*.85;
-   star.style.setProperty('--sx',Math.cos(angle)*radius+'px');star.style.setProperty('--sy',Math.sin(angle)*radius+'px');
-   star.style.setProperty('--star-delay',(2.8+Math.random()*.8)+'s');burst.appendChild(star);
+   const a=Math.random()*Math.PI*2,radius=reach*(.28+Math.random()*.7);
+   star.style.setProperty('--sx',Math.cos(a)*radius+'px');star.style.setProperty('--sy',Math.sin(a)*radius+'px');
+   star.style.setProperty('--star-delay',(2.82+Math.random()*.65)+'s');burst.appendChild(star);
   }
   const heart=document.createElement('div');heart.className='egg-core';burst.appendChild(heart);scene.appendChild(burst);
   const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
