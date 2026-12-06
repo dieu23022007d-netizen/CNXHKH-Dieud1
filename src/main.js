@@ -75,6 +75,7 @@ function celebrateAnswer(correct){
  if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),1300);return;}
  const scene=document.createElement('div');scene.className='firework-scene';
  const canvas=document.createElement('canvas');canvas.className='firework-canvas';scene.appendChild(canvas);
+ const fireworkGif=document.createElement('img');fireworkGif.className='firework-gif-overlay';fireworkGif.src='/firework-burst.gif';fireworkGif.alt='Pháo hoa nổ rực rỡ';scene.appendChild(fireworkGif);
  const runner=document.createElement('img');runner.className='firework-runner';runner.src='/ptit-runner.gif';runner.alt='Sinh viên PTIT chạy châm pháo';scene.appendChild(runner);
  const torch=document.createElement('div');torch.className='firework-torch';torch.textContent='🔥';scene.appendChild(torch);
  const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
