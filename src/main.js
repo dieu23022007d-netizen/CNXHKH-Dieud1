@@ -41,7 +41,7 @@ function renderLeaderboard(){
     <div class="duck-lane-info"><div class="duck-player"><span class="duck-rank">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]}</span><b>${escapeHtml(p.nickname)}${p.id===user.id?' · BẠN':''}</b></div><div class="duck-status"><i></i>${status} · ${p.total_answered}/1.299</div></div>
     <div class="duck-river"><div class="river-ripple"></div><div class="river-progress" style="width:${pct}%"></div><span class="duck-racer" style="left:${pct}%">${duck}<small>${escapeHtml((p.nickname||'?').slice(0,1).toUpperCase())}</small></span><span class="duck-finish">🏁</span></div>
    </div>`;
-  }).join('');
+  }).join('')+'<div class="race-legend"><span>🦆 Đang online: tiếp tục bơi</span><span>💤 Offline: nghỉ tại chỗ</span></div>';
  }
  el.innerHTML=top.map((p,i)=>`<div class="leader-row ${p.id===user.id?'mine':''}"><div class="rank ${i<3?'top-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1).padStart(2,'0')}</div><div class="leader-name"><b>${escapeHtml(p.nickname)} ${p.id===user.id?'<small>BẠN</small>':''}</b><span>${p.correct_count} đúng · ${p.total_answered} đã làm · ${onlineIds.has(p.id)?'Đang đua':'Đang nghỉ'}</span></div><div class="leader-score"><b>${points(p.correct_count)}</b><small>/10</small></div></div>`).join('');
 }
