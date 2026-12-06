@@ -122,3 +122,37 @@
 @keyframes egg-core-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.8)}45%{opacity:.8;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
 @media(max-width:600px){.egg-burst{top:34%}.egg-ray{height:calc(var(--reach) * .72)}.celebrate-win .celebration-message{top:77%;font-size:18px}}
 @media(prefers-reduced-motion:reduce){.firework-runner,.firework-torch,.firework-fuse,.firework-fuse-spark,.firework-rocket,.egg-burst,.egg-ray,.egg-star,.egg-core,.celebrate-win .celebration-message{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+
+/* Oversized illustrated runner and edge-to-edge golden firework */
+.answer-celebration.celebrate-win{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483000!important;background:radial-gradient(ellipse at 50% 42%,rgba(8,15,34,.88),rgba(1,4,13,.98))!important;overflow:hidden!important;pointer-events:none}
+.firework-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.firework-runner{position:absolute;z-index:5;left:-22%;bottom:5%;width:clamp(180px,24vw,310px);height:auto;animation:runner-dash-big 1.55s cubic-bezier(.18,.75,.2,1) forwards;filter:drop-shadow(0 12px 18px #000b)}
+.runner-art{display:block;width:100%;height:auto;overflow:visible}
+.runner-front-leg{transform-origin:105px 225px;animation:runner-leg .25s ease-in-out 5 alternate}
+.runner-back-leg{transform-origin:105px 220px;animation:runner-leg .25s ease-in-out 5 alternate-reverse}
+.runner-arm{transform-origin:145px 130px;animation:runner-arm-swing .25s ease-in-out 5 alternate}
+.firework-torch{position:absolute;z-index:6;left:50%;bottom:30%;font-size:clamp(54px,8vw,90px);opacity:0;transform:translate(-50%,0);animation:torch-light-big .75s 1.48s ease-out forwards}
+.firework-fuse{position:absolute;z-index:4;left:50%;bottom:17%;width:6px;height:0;border-radius:8px;background:linear-gradient(to top,#ff6500,#fff4a3,#fff);box-shadow:0 0 18px 8px #ff9d00;transform:rotate(18deg);transform-origin:bottom;animation:fuse-burn-big 1.25s 1.7s ease-out forwards}
+.firework-fuse-spark{position:absolute;z-index:6;left:calc(50% + 17px);bottom:calc(17% + 5px);width:20px;height:20px;border-radius:50%;background:#fff6bd;box-shadow:0 0 18px 10px #ff9d00,0 0 38px 18px #ff5b00;opacity:0;animation:fuse-spark-big 1.15s 1.7s ease-in forwards}
+.firework-rocket{position:absolute;z-index:5;left:50%;bottom:18%;width:12px;height:38px;border-radius:50%;background:#fff7ce;box-shadow:0 0 18px 9px #ffb000;opacity:0;animation:rocket-lift-big 1s 2.45s cubic-bezier(.2,.7,.25,1) forwards}
+.firework-rocket span{position:absolute;top:22px;left:2px;width:9px;height:100px;background:linear-gradient(to bottom,#fff8c2,#ffb000,transparent);filter:blur(3px)}
+.egg-burst{position:absolute;z-index:3;left:50%;top:43%;width:0;height:0;opacity:0;animation:egg-open-big .35s 3.25s ease-out forwards}
+.egg-ray{position:absolute;left:0;top:0;width:var(--ray-width);height:var(--reach);border-radius:100% 100% 25% 25%;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(var(--angle)) scaleY(.01);opacity:0;background:linear-gradient(to top,rgba(255,255,235,1) 0%,#fff5c1 10%,#ffda75 43%,#ffad35 76%,rgba(255,145,25,.1) 100%);filter:drop-shadow(0 0 6px #ffce63);animation:egg-ray-open-big 2.9s var(--ray-delay) cubic-bezier(.12,.72,.18,1) forwards}
+.egg-ray:nth-child(3n){background:linear-gradient(to top,#fff,#fff0bd 18%,#ffae36 72%,rgba(255,145,25,.1));filter:drop-shadow(0 0 9px #ffb72e)}
+.egg-ray:nth-child(5n){width:calc(var(--ray-width) * 1.5);filter:drop-shadow(0 0 12px #ffe39a)}
+.egg-star{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#fff9d6;box-shadow:0 0 16px 7px #ffc24b,0 0 34px 12px #ff8b22;opacity:0;animation:egg-star-big 2.2s var(--star-delay) ease-out forwards}
+.egg-core{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 45px 28px #fff,0 0 110px 65px #ffd35e,0 0 190px 110px #ff9a25;animation:egg-core-big 1.6s 3.25s ease-out forwards}
+.celebrate-win .celebration-message{position:absolute;z-index:10;left:50%;top:82%;transform:translateX(-50%);white-space:nowrap;padding:16px 28px;border-radius:20px;background:linear-gradient(120deg,#162957,#304c91);color:#fff;font-size:clamp(20px,3.2vw,38px);font-weight:1000;text-shadow:0 2px 8px #0009;box-shadow:0 12px 45px #ffbd4a66;opacity:0;animation:celebration-pop 2.2s 3.6s ease both}
+@keyframes runner-dash-big{0%{left:-22%;transform:translateY(0)}55%{left:calc(50% - clamp(90px,12vw,155px));transform:translateY(-10px)}75%{transform:translateY(0)}100%{left:calc(50% - clamp(90px,12vw,155px));opacity:1}}
+@keyframes runner-leg{to{transform:rotate(30deg)}}
+@keyframes runner-arm-swing{to{transform:rotate(-28deg)}}
+@keyframes torch-light-big{0%{opacity:0;transform:translate(-50%,18px) scale(.4)}30%{opacity:1;transform:translate(-50%,-8px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-35px) scale(.9)}}
+@keyframes fuse-burn-big{0%{height:0;opacity:0}15%{opacity:1}100%{height:100px;opacity:.1}}
+@keyframes fuse-spark-big{0%{opacity:0;transform:scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(24px,-95px) scale(.2)}}
+@keyframes rocket-lift-big{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(0,-53vh) scale(.45)}}
+@keyframes egg-open-big{0%{opacity:0;transform:scale(.02)}18%{opacity:1;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
+@keyframes egg-ray-open-big{0%{opacity:0;transform:translate(-50%,-100%) rotate(var(--angle)) scaleY(.01)}10%{opacity:var(--ray-alpha);transform:translate(-50%,-100%) rotate(var(--angle)) scaleY(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-100%) rotate(var(--angle)) scaleY(.94)}}
+@keyframes egg-star-big{0%{opacity:0;transform:translate(0,0) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.04)}}
+@keyframes egg-core-big{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}18%{opacity:1;transform:translate(-50%,-50%) scale(2.4)}45%{opacity:.85;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.5)}}
+@media(max-width:600px){.firework-runner{width:clamp(170px,48vw,230px);bottom:8%}.egg-burst{top:39%}.egg-ray{height:calc(var(--reach) * .9)}.celebrate-win .celebration-message{top:84%;font-size:18px;padding:12px 16px}}
