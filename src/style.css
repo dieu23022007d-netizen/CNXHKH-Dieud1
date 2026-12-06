@@ -63,3 +63,9 @@
 .racer-resting .duck-river:before,.racer-resting .duck-river:after{animation-play-state:paused;opacity:.35}
 @media(prefers-reduced-motion:reduce){.duck-racer,.duck-river:before,.duck-river:after{animation:none}.river-progress,.duck-racer{transition:none}}
 @media(max-width:600px){.race-board-head{align-items:flex-start}.race-board-head small{max-width:48%}.duck-status{font-size:7px}.duck-river{height:36px}}
+
+
+/* Clear visual hierarchy for explanations, memory tips and practical examples */
+.theory.learning-note{margin-top:9px;padding:11px 13px;border:1px solid #dce7fb;border-radius:12px;background:#f5f8ff}
+.theory.learning-note small{color:#315ac5;font-weight:800}
+.theory.learning-note p{line-height:1.65;color:#34445e}
