@@ -31,3 +31,35 @@
 .my-race-lane .race-lane-meta b{color:#ffda75}
 @keyframes bike-bounce{from{translate:0 0}to{translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.race-bike{animation:none}.race-progress,.race-bike{transition:none}}
+
+
+/* Live duck-race: online players swim, offline players rest at their last distance */
+.race-board{margin:0 0 18px;padding:15px 14px 13px;border-radius:18px;background:linear-gradient(160deg,#10264a,#174c79 58%,#12365d);color:#fff;overflow:hidden;box-shadow:inset 0 1px #ffffff25,0 12px 28px #173a6a20}
+.race-board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:11px;font-weight:900;letter-spacing:.07em}
+.race-board-head small{font-size:9px;font-weight:600;letter-spacing:0;color:#c3e5f4;text-align:right}
+.duck-lane{padding:9px 0 11px;border-top:1px solid #ffffff24}
+.duck-lane-info{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.duck-player{display:flex;align-items:center;gap:6px;min-width:0;font-size:10px}
+.duck-player b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duck-rank{font-size:13px;flex:0 0 auto}
+.duck-status{flex:0 0 auto;font-size:8px;font-weight:900;letter-spacing:.035em;color:#c8e6f3;white-space:nowrap}
+.duck-status i{display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#32e6a0;box-shadow:0 0 0 3px #32e6a02b}
+.racer-resting .duck-status{color:#b5bfd0}
+.racer-resting .duck-status i{background:#9aa6b8;box-shadow:0 0 0 3px #9aa6b82b}
+.duck-river{height:39px;position:relative;isolation:isolate;border:1px solid #b7f0ff80;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(0deg,#168ac2 0 9px,#1594cc 9px 18px);box-shadow:inset 0 3px 8px #073d6c55}
+.duck-river:before,.duck-river:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(110deg,transparent 0 24px,#ffffff30 25px 29px,transparent 30px 54px);animation:river-flow 2.4s linear infinite}
+.duck-river:after{opacity:.5;transform:translateX(-35%);animation-duration:3.6s}
+.river-progress{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#ffffff0c,#fff3a82b);transition:width .75s cubic-bezier(.18,.8,.22,1)}
+.duck-racer{position:absolute;top:50%;z-index:2;transform:translate(-55%,-54%);font-size:26px;line-height:1;filter:drop-shadow(0 3px 2px #06416b99);transition:left .75s cubic-bezier(.18,.8,.22,1);white-space:nowrap}
+.duck-racer small{position:absolute;left:50%;top:-7px;transform:translate(-50%,-100%);font-size:7px;font-weight:900;color:#16314d;background:#fff;border:1px solid #d9f4ff;border-radius:5px;padding:1px 4px;opacity:.95}
+.racer-online .duck-racer{animation:duck-swim .42s ease-in-out infinite alternate}
+.racer-resting .duck-racer{filter:grayscale(.65) drop-shadow(0 2px 2px #06416b88);animation:none;opacity:.7}
+.racer-resting .duck-racer:after{content:"💤";position:absolute;right:-9px;top:-12px;font-size:11px;filter:none}
+.duck-finish{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:19px;z-index:1;text-shadow:0 1px 2px #07517c}
+.race-legend{display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:#c7e1f0;font-size:9px}
+.race-legend span{display:flex;align-items:center;gap:5px}
+@keyframes duck-swim{from{translate:0 1px;rotate:-3deg}to{translate:0 -3px;rotate:3deg}}
+@keyframes river-flow{from{background-position:0 0}to{background-position:54px 0}}
+.racer-resting .duck-river:before,.racer-resting .duck-river:after{animation-play-state:paused;opacity:.35}
+@media(prefers-reduced-motion:reduce){.duck-racer,.duck-river:before,.duck-river:after{animation:none}.river-progress,.duck-racer{transition:none}}
+@media(max-width:600px){.race-board-head{align-items:flex-start}.race-board-head small{max-width:48%}.duck-status{font-size:7px}.duck-river{height:36px}}
