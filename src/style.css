@@ -181,3 +181,14 @@
 /* Keep the quiz readable while the celebration plays. */
 .answer-celebration.celebrate-win{background:rgba(4,8,18,.14)!important}
 .firework-gif-overlay{mix-blend-mode:screen;opacity:.96}
+
+
+/* Keep the PTIT runner visible long enough to be seen before the firework burst. */
+.firework-runner{z-index:7!important;width:clamp(145px,16vw,220px)!important;max-height:48vh;object-fit:contain;opacity:1!important;animation:ptit-runner-visible 4.1s cubic-bezier(.18,.75,.2,1) forwards!important}
+@keyframes ptit-runner-visible{
+  0%{left:-28%;bottom:5%;opacity:1;transform:translateY(0) scale(1)}
+  42%{left:calc(50% - clamp(72px,8vw,110px));bottom:5%;opacity:1;transform:translateY(-8px) scale(1)}
+  78%{left:calc(50% - clamp(72px,8vw,110px));bottom:5%;opacity:1;transform:translateY(0) scale(1)}
+  100%{left:calc(50% - clamp(72px,8vw,110px));bottom:5%;opacity:0;transform:translateY(8px) scale(.96)}
+}
+@media(max-width:600px){.firework-runner{width:clamp(125px,34vw,165px)!important;bottom:7%!important}}
