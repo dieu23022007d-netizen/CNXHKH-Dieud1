@@ -13,3 +13,21 @@
 @media(max-width:600px){.meme-banner{border-radius:15px;margin-bottom:18px}.app-meme-banner{width:calc(100% - 28px);margin-top:14px}}
 
 .quiz-start-actions .wrong-retry{background:linear-gradient(110deg,#b45309,#e69a32);box-shadow:0 8px 18px #b4530926}
+
+
+/* Animated motorcycle race board — top five players */
+.race-board{margin:0 0 18px;padding:15px 14px 12px;border-radius:16px;background:linear-gradient(145deg,#111d3e,#243d70);color:#fff;overflow:hidden}
+.race-board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.race-board-head small{font-size:9px;font-weight:500;letter-spacing:0;color:#b9c7e7;text-align:right}
+.race-lane{padding:8px 0 10px;border-top:1px solid #ffffff19}
+.race-lane-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;font-size:10px}
+.race-lane-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.race-lane-meta span{flex:0 0 auto;color:#c2cde5;font-size:9px;font-variant-numeric:tabular-nums}
+.race-road{height:25px;position:relative;border-radius:99px;background:repeating-linear-gradient(90deg,#35486c 0 22px,#293b5e 22px 44px);border:1px solid #ffffff25;overflow:visible}
+.race-road:after{content:'';position:absolute;left:0;right:0;top:12px;border-top:2px dashed #d8dfed65}
+.race-progress{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#f59e0b88,#facc1580);transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.race-bike{position:absolute;top:50%;z-index:2;transform:translate(-75%,-55%);font-size:20px;line-height:1;filter:drop-shadow(0 2px 2px #0008);transition:left .65s cubic-bezier(.2,.8,.2,1);animation:bike-bounce .38s ease-in-out infinite alternate}
+.race-finish{position:absolute;right:-4px;top:50%;transform:translateY(-55%);font-size:16px;z-index:1}
+.my-race-lane .race-lane-meta b{color:#ffda75}
+@keyframes bike-bounce{from{translate:0 0}to{translate:0 -2px}}
+@media(prefers-reduced-motion:reduce){.race-bike{animation:none}.race-progress,.race-bike{transition:none}}
