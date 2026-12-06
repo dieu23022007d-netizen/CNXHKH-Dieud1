@@ -50,8 +50,8 @@
 .duck-river:before,.duck-river:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(110deg,transparent 0 24px,#ffffff30 25px 29px,transparent 30px 54px);animation:river-flow 2.4s linear infinite}
 .duck-river:after{opacity:.5;transform:translateX(-35%);animation-duration:3.6s}
 .river-progress{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#ffffff0c,#fff3a82b);transition:width .75s cubic-bezier(.18,.8,.22,1)}
-.duck-racer{position:absolute;top:50%;z-index:2;transform:translate(-55%,-54%);font-size:26px;line-height:1;filter:drop-shadow(0 3px 2px #06416b99);transition:left .75s cubic-bezier(.18,.8,.22,1);white-space:nowrap}
-.duck-racer small{position:absolute;left:50%;top:-7px;transform:translate(-50%,-100%);font-size:7px;font-weight:900;color:#16314d;background:#fff;border:1px solid #d9f4ff;border-radius:5px;padding:1px 4px;opacity:.95}
+.duck-racer{position:absolute;top:50%;z-index:2;transform:translate(-55%,-54%) scaleX(-1);font-size:26px;line-height:1;filter:drop-shadow(0 3px 2px #06416b99);transition:left .75s cubic-bezier(.18,.8,.22,1);white-space:nowrap}
+.duck-racer small{position:absolute;left:50%;top:-7px;transform:translate(-50%,-100%) scaleX(-1);font-size:7px;font-weight:900;color:#16314d;background:#fff;border:1px solid #d9f4ff;border-radius:5px;padding:1px 4px;opacity:.95}
 .racer-online .duck-racer{animation:duck-swim .42s ease-in-out infinite alternate}
 .racer-resting .duck-racer{filter:grayscale(.65) drop-shadow(0 2px 2px #06416b88);animation:none;opacity:.7}
 .racer-resting .duck-racer:after{content:"💤";position:absolute;right:-9px;top:-12px;font-size:11px;filter:none}
