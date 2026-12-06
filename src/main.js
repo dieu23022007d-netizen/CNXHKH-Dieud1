@@ -76,7 +76,7 @@ function celebrateAnswer(correct){
  const scene=document.createElement('div');scene.className='firework-scene';
  const canvas=document.createElement('canvas');canvas.className='firework-canvas';scene.appendChild(canvas);
  const fireworkGif=document.createElement('img');fireworkGif.className='firework-gif-overlay';fireworkGif.src='/firework-burst.gif';fireworkGif.alt='';fireworkGif.setAttribute('aria-hidden','true');fireworkGif.onerror=()=>fireworkGif.remove();scene.appendChild(fireworkGif);
- const runner=document.createElement('img');runner.className='firework-runner';runner.src='/ptit-runner.gif';runner.alt='Sinh viên PTIT chạy châm pháo';scene.appendChild(runner);
+ const runner=document.createElement('div');runner.className='firework-runner';runner.textContent='🏃🏻‍♂️';runner.setAttribute('role','img');runner.setAttribute('aria-label','Sinh viên PTIT chạy châm pháo');scene.appendChild(runner);
  const torch=document.createElement('div');torch.className='firework-torch';torch.textContent='🔥';scene.appendChild(torch);
  const rocket=document.createElement('div');rocket.className='firework-rocket';rocket.innerHTML='<span></span>';scene.appendChild(rocket);
  const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
