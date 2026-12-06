@@ -335,7 +335,7 @@ insert into public.question_key (question_id, chapter, question_number, correct_
 ('c2_q162', 2, 163, '{B}'),
 ('c2_q163', 2, 164, '{C}'),
 ('c2_q164', 2, 165, '{D}'),
-('c3_q1', 3, 1, '{}'),
+('c3_q1', 3, 1, '{E}'),
 ('c3_q2', 3, 2, '{C}'),
 ('c3_q3', 3, 3, '{A}'),
 ('c3_q4', 3, 4, '{D}'),
