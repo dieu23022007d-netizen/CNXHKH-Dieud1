@@ -3,7 +3,7 @@
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr}.rules-card{grid-column:1/-1}}@media(max-width:600px){.topbar{padding:18px 15px}.layout{padding:0 14px;margin-top:5px}.score-grid{gap:7px}.stat-card{padding:13px 11px}.stat-card strong{font-size:24px}.stat-card small{font-size:8px}.stat-card em{font-size:9px}.quiz-card,.leader-card,.progress-card{padding:17px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.side-col{grid-template-columns:1fr}.rules-card{grid-column:auto}.question-text{font-size:16px}.hero{padding:27px;margin-top:40px}.hero-stats{gap:24px}.hero-stats b{font-size:19px}.progress-foot span:last-child{display:none}}
 
 /* Resume / start-point controls */
-.controls{grid-template-columns:1.2fr 1fr .9fr .8fr}.controls input{width:100%;min-width:0;border:1px solid #e1e6f0;background:#fbfcff;border-radius:10px;padding:11px 9px;color:#39445d;font-size:11px;outline:none}.controls input:focus{border-color:#5574f6;box-shadow:0 0 0 3px #5574f61c}.quiz-start-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quiz-start-actions button{width:100%}.quiz-start-actions .secondary{background:linear-gradient(110deg,#15264e,#344b83)}@media(max-width:700px){.controls{grid-template-columns:1fr 1fr}.quiz-start-actions{grid-template-columns:1fr}}
+.controls{grid-template-columns:1.2fr 1fr .9fr .8fr}.controls input{width:100%;min-width:0;border:1px solid #e1e6f0;background:#fbfcff;border-radius:10px;padding:11px 9px;color:#39445d;font-size:11px;outline:none}.controls input:focus{border-color:#5574f6;box-shadow:0 0 0 3px #5574f61c}.quiz-start-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quiz-start-actions button{width:100%}.quiz-start-actions .secondary{background:linear-gradient(110deg,#15264e,#344b83)}@media(max-width:700px){.controls{grid-template-columns:1fr 1fr}.quiz-start-actions{grid-template-columns:1fr}}
 
 
 /* Diệu's playful header banner */
@@ -11,3 +11,5 @@
 .meme-banner img{display:block;width:100%;height:auto;}
 .app-meme-banner{width:min(calc(100% - 48px),1240px);margin:22px auto 0;}
 @media(max-width:600px){.meme-banner{border-radius:15px;margin-bottom:18px}.app-meme-banner{width:calc(100% - 28px);margin-top:14px}}
+
+.quiz-start-actions .wrong-retry{background:linear-gradient(110deg,#b45309,#e69a32);box-shadow:0 8px 18px #b4530926}
