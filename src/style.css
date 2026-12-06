@@ -197,3 +197,10 @@
 /* Render runner as native emoji instead of a fragile external GIF asset. */
 .firework-runner{display:block!important;width:auto!important;height:auto!important;max-height:none!important;font-family:system-ui,sans-serif;font-size:clamp(76px,9vw,116px)!important;line-height:1!important;object-fit:initial!important;white-space:nowrap;filter:drop-shadow(0 8px 10px #0009)!important}
 @media(max-width:600px){.firework-runner{font-size:clamp(66px,19vw,90px)!important}}
+
+
+/* Fireworks-only celebration: no runner, rocket or external GIF. */
+.answer-celebration.celebrate-win{background:rgba(5,10,24,.12)!important}
+.firework-scene{background:transparent!important}
+.celebrate-win .celebration-message{top:78%!important;left:50%!important;transform:translateX(-50%)!important;z-index:20!important;opacity:0;animation:celebration-pop 2.2s .35s ease both!important}
+@media(max-width:600px){.celebrate-win .celebration-message{top:80%!important;font-size:18px!important;padding:12px 16px!important}}
