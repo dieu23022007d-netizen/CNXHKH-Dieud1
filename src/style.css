@@ -172,3 +172,7 @@
 @keyframes ptit-rocket-rise{0%{opacity:0;transform:translateY(0) scale(1)}18%{opacity:1}100%{opacity:0;transform:translateY(-52vh) scale(.3)}}
 @media(max-width:600px){.firework-runner{width:clamp(88px,24vw,118px);bottom:8%}.celebrate-win .celebration-message{top:83%;font-size:17px;padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){.firework-runner,.firework-torch,.firework-rocket,.celebrate-win .celebration-message{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+/* Animated transparent GIF overlay on top of the 3D canvas */
+.firework-gif-overlay{position:absolute;z-index:3;left:50%;top:36%;width:min(76vw,520px);height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:screen;filter:drop-shadow(0 0 24px #ffb52d99);pointer-events:none}
+@media(max-width:600px){.firework-gif-overlay{top:34%;width:min(92vw,390px)}}
