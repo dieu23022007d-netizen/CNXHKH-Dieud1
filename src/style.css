@@ -176,3 +176,8 @@
 /* Animated transparent GIF overlay on top of the 3D canvas */
 .firework-gif-overlay{position:absolute;z-index:3;left:50%;top:36%;width:min(76vw,520px);height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:screen;filter:drop-shadow(0 0 24px #ffb52d99);pointer-events:none}
 @media(max-width:600px){.firework-gif-overlay{top:34%;width:min(92vw,390px)}}
+
+
+/* Keep the quiz readable while the celebration plays. */
+.answer-celebration.celebrate-win{background:rgba(4,8,18,.14)!important}
+.firework-gif-overlay{mix-blend-mode:screen;opacity:.96}
