@@ -33,6 +33,12 @@ begin
   from public.question_key where question_id = p_question_id;
   if v_correct is null then raise exception 'Không tìm thấy câu hỏi hoặc đáp án.'; end if;
   v_is_correct := p_selected_option = any(v_correct);
+  -- Mark the question as mastered after a correct retry; do not change profile points.
+  if v_is_correct then
+    update public.participant_answers
+    set is_correct = true
+    where participant_id = auth.uid() and question_id = p_question_id;
+  end if;
   return jsonb_build_object(
     'is_correct', v_is_correct,
     'correct_options', v_correct,
