@@ -192,3 +192,8 @@
   100%{left:calc(50% - clamp(72px,8vw,110px));bottom:5%;opacity:0;transform:translateY(8px) scale(.96)}
 }
 @media(max-width:600px){.firework-runner{width:clamp(125px,34vw,165px)!important;bottom:7%!important}}
+
+
+/* Render runner as native emoji instead of a fragile external GIF asset. */
+.firework-runner{display:block!important;width:auto!important;height:auto!important;max-height:none!important;font-family:system-ui,sans-serif;font-size:clamp(76px,9vw,116px)!important;line-height:1!important;object-fit:initial!important;white-space:nowrap;filter:drop-shadow(0 8px 10px #0009)!important}
+@media(max-width:600px){.firework-runner{font-size:clamp(66px,19vw,90px)!important}}
