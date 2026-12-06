@@ -24,7 +24,17 @@ function renderApp(){
  $('#leave').onclick=leave;$('#start').onclick=()=>startQuiz('chosen');$('#continue').onclick=()=>startQuiz('resume');$('#wrong-only').onclick=()=>startQuiz('wrong');$('#refresh').onclick=refreshLeaderboard;
 }
 async function leave(){await supabase.auth.signOut();localStorage.removeItem('cnx_name');if(presenceChannel)await supabase.removeChannel(presenceChannel);renderLogin();}
-async function refreshLeaderboard(){const {data,error}=await supabase.from('profiles').select('id,nickname,total_answered,correct_count').order('correct_count',{ascending:false}).order('total_answered',{ascending:false}).limit(100);if(error){console.error(error);return;}state.leaderboard=data||[];renderLeaderboard();}
+async function refreshLeaderboard(){
+ const pageSize=1000;let all=[],from=0;
+ while(true){
+  const {data,error}=await supabase.from('profiles').select('id,nickname,total_answered,correct_count').order('correct_count',{ascending:false}).order('total_answered',{ascending:false}).range(from,from+pageSize-1);
+  if(error){console.error(error);return;}
+  all=all.concat(data||[]);
+  if(!data||data.length<pageSize)break;
+  from+=pageSize;
+ }
+ state.leaderboard=all;renderLeaderboard();
+}
 function renderLeaderboard(){
  const el=$('#leaderboard'),track=$('#race-track');if(!el)return;
  if(!state.leaderboard.length){el.innerHTML='<div class="empty">Chưa có thành tích. Hãy là người đầu tiên nhé!</div>';if(track)track.innerHTML='<div class="empty">Đang chờ tay đua đầu tiên xuất phát…</div>';return;}
