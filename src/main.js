@@ -53,7 +53,7 @@ function renderLeaderboard(){
    </div>`;
   }).join('')+'<div class="race-legend"><span>🦆 Đang online: tiếp tục bơi</span><span>💤 Offline: nghỉ tại chỗ</span></div>';
  }
- el.innerHTML=top.map((p,i)=>`<div class="leader-row ${p.id===user.id?'mine':''}"><div class="rank ${i<3?'top-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1).padStart(2,'0')}</div><div class="leader-name"><b>${escapeHtml(p.nickname)} ${p.id===user.id?'<small>BẠN</small>':''}</b><span>${p.correct_count} đúng · ${p.total_answered} đã làm · ${onlineIds.has(p.id)?'Đang đua':'Đang nghỉ'}</span></div><div class="leader-score"><b>${points(p.correct_count)}</b><small>/10</small></div></div>`).join('');
+ el.innerHTML=state.leaderboard.map((p,i)=>`<div class="leader-row ${p.id===user.id?'mine':''}"><div class="rank ${i<3?'top-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1).padStart(2,'0')}</div><div class="leader-name"><b>${escapeHtml(p.nickname)} ${p.id===user.id?'<small>BẠN</small>':''}</b><span>${p.correct_count} đúng · ${p.total_answered} đã làm · ${onlineIds.has(p.id)?'Đang đua':'Đang nghỉ'}</span></div><div class="leader-score"><b>${points(p.correct_count)}</b><small>/10</small></div></div>`).join('');
 }
 function startPresence(){
  presenceChannel=supabase.channel('cnxkhh-study-room',{config:{presence:{key:user.id}}});
