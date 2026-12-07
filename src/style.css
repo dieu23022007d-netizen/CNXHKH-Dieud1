@@ -595,3 +595,28 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .side-col>#quiz-area .controls select,.side-col>#quiz-area .controls input{font-size:11px!important;padding:11px 9px!important;min-height:0!important;border-radius:10px!important}
 .side-col>#quiz-area .quiz-start-actions{gap:10px!important;grid-template-columns:1fr!important}
 .side-col>#quiz-area .quiz-start-actions button{min-height:64px!important;padding:13px 12px!important;font-size:14px!important;line-height:1.35!important;border-radius:12px!important}
+
+
+/* Final homepage layout: learning, stats, progress and leaderboard on the left;
+   online/admin/help panels stay together in the right sidebar. */
+.main-col{display:grid!important;flex-direction:initial!important;align-content:start;gap:18px}
+.main-col>#quiz-area{order:3!important;width:100%;padding:clamp(26px,3vw,38px)!important;min-height:360px;border-radius:24px}
+.main-col>.leader-card{order:4!important}
+.main-col>#game-panel{order:5!important}
+.main-col>#chess-panel{order:6!important}
+.side-col{display:grid!important;align-content:start;gap:18px}
+.side-col>#quiz-area{display:none!important}
+.main-col>#quiz-area .quiz-head h2{font-size:clamp(26px,3vw,34px)!important;margin-top:8px!important}
+.main-col>#quiz-area .quiz-head .eyebrow{font-size:12px!important}
+.main-col>#quiz-area .live-dot{font-size:11px!important;padding:9px 13px!important}
+.main-col>#quiz-area .controls{gap:16px!important;margin:28px 0 22px!important}
+.main-col>#quiz-area .controls label{font-size:13px!important;gap:10px!important}
+.main-col>#quiz-area .controls select,.main-col>#quiz-area .controls input{font-size:14px!important;padding:15px 13px!important;min-height:52px!important;border-radius:13px!important}
+.main-col>#quiz-area .quiz-start-actions{gap:14px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.main-col>#quiz-area .quiz-start-actions button{min-height:112px!important;padding:20px 16px!important;font-size:clamp(15px,1.4vw,19px)!important;line-height:1.45!important;border-radius:16px!important}
+@media(max-width:700px){
+ .main-col>#quiz-area{padding:20px!important;min-height:0}
+ .main-col>#quiz-area .controls{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .main-col>#quiz-area .quiz-start-actions{grid-template-columns:1fr!important}
+ .main-col>#quiz-area .quiz-start-actions button{min-height:64px!important}
+}
