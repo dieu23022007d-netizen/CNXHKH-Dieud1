@@ -318,3 +318,19 @@
  .chess-square>span{font-size:clamp(23px,7.3vw,39px)}
 }
 @media(prefers-reduced-motion:reduce){.chess-square,.chess-square>span{transition:none}}
+
+
+/* Online friend-challenge lobby */
+.chess-mode-tabs{display:flex;gap:8px;margin:12px 0 16px;padding:5px;border-radius:14px;background:#eee8df}
+.chess-mode-tabs button{flex:1;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#69543c;font-weight:850;cursor:pointer}
+.chess-mode-tabs button.active{background:linear-gradient(135deg,#3d2b1d,#76502e);color:#fff;box-shadow:0 3px 10px #3d2b1d33}
+.chess-online-lobby{margin:12px 0 18px;padding:17px;border:1px solid #dfc9a8;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#f2e6d2)}
+.chess-online-lobby h3{margin:0 0 6px;color:#50351f}
+.chess-online-lobby p{margin:0 0 14px;color:#79664f;font-size:13px;line-height:1.5}
+.chess-lobby-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chess-join-row{display:flex;gap:7px;flex:1;min-width:min(100%,260px)}
+.chess-join-row input{min-width:0;flex:1;padding:10px 12px;border:1px solid #d5c1a3;border-radius:10px;background:#fff;color:#382719;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.chess-room-info{margin-top:13px;padding:12px;border-radius:11px;background:#fff;color:#65503a;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.room-code{display:inline-block;margin:2px 8px;padding:4px 10px;border:1px dashed #b7791f;border-radius:8px;background:#fff4d8;color:#8a4b10;font-size:20px;letter-spacing:.2em}
+#chess-leave-room{margin-top:10px}
+@media(max-width:600px){.chess-lobby-actions{align-items:stretch;flex-direction:column}.chess-join-row{width:100%}.chess-mode-tabs button{font-size:12px;padding:10px 6px}}
