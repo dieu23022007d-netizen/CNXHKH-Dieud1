@@ -216,3 +216,9 @@
 
 /* No celebration caption; show fireworks only. */
 .celebrate-win .celebration-message{display:none!important}
+
+/* Clear explanation and mnemonic shown after every answer. */
+.learning-heading{margin:16px 0 8px;font-weight:850;color:var(--text,#172033);font-size:15px}
+.memory-tip{margin-top:14px;padding:12px 14px;border:1px solid rgba(245,158,11,.32);border-radius:12px;background:rgba(245,158,11,.08)}
+.memory-tip b{display:block;margin-bottom:5px;color:#b7791f;font-size:12px;letter-spacing:.05em}
+.memory-tip p{margin:0;line-height:1.6}
