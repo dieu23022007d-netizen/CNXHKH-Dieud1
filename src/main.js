@@ -75,7 +75,6 @@ function celebrateAnswer(correct){
  if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),1300);return;}
  const scene=document.createElement('div');scene.className='firework-scene';
  const canvas=document.createElement('canvas');canvas.className='firework-canvas';scene.appendChild(canvas);
- const msg=document.createElement('div');msg.className='celebration-message';msg.textContent='🎉 CHÍNH XÁC! QUÁ ĐỈNH! 🎆';scene.appendChild(msg);
  layer.appendChild(scene);document.body.appendChild(layer);
  const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,raf=0;
  const resize=()=>{dpr=Math.min(2,window.devicePixelRatio||1);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
