@@ -243,3 +243,15 @@
 .game-help{text-align:center;margin:14px 0 4px;color:#64748b;font-size:13px}
 .game-status{min-height:24px;text-align:center;font-weight:800;color:#b7791f;margin-top:8px}
 @media(max-width:600px){.topbar-actions{gap:4px}.game-card{padding:14px}.game-board{gap:6px;padding:6px}.game-scorebar>div{min-width:72px}.game-scorebar b{font-size:18px}}
+
+
+/* Highlight the entertainment button so visitors notice the mini game. */
+.topbar-actions .game-cta{position:relative;display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:linear-gradient(115deg,#ff8a00 0%,#ff4d6d 52%,#8b5cf6 100%);color:#fff;box-shadow:0 5px 0 #a83b64,0 9px 22px rgba(236,72,113,.32);font-weight:900;letter-spacing:.035em;transform:translateY(-2px);animation:game-cta-glow 2s ease-in-out infinite}
+.topbar-actions .game-cta:hover{transform:translateY(-4px);box-shadow:0 7px 0 #a83b64,0 13px 26px rgba(236,72,113,.4)}
+.game-cta-icon{font-size:25px;line-height:1;filter:drop-shadow(0 2px 2px #0003)}
+.game-cta-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.05}
+.game-cta-copy b{font-size:13px}.game-cta-copy small{font-size:9px;font-weight:900;letter-spacing:.09em;color:#fff2d8}
+.game-cta-spark{position:absolute;right:-6px;top:-9px;width:21px;height:21px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#facc15;color:#78350f;font-size:12px;box-shadow:0 2px 8px #0002}
+@keyframes game-cta-glow{0%,100%{filter:brightness(1);box-shadow:0 5px 0 #a83b64,0 8px 18px rgba(236,72,113,.25)}50%{filter:brightness(1.12);box-shadow:0 5px 0 #a83b64,0 8px 26px rgba(236,72,113,.48)}}
+@media(max-width:600px){.topbar-actions .game-cta{padding:8px 10px;gap:6px}.game-cta-icon{font-size:22px}.game-cta-copy b{font-size:11px}.game-cta-copy small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.topbar-actions .game-cta{animation:none}}
