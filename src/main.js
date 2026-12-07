@@ -150,25 +150,15 @@ function startPresence(){
 function renderPresence(){const el=$('#online-list');if(!el||!presenceChannel)return;renderAdminActivity();const raw=presenceChannel.presenceState();const unique=new Map();Object.values(raw).flat().forEach(p=>{if(p.user_id&&!isBlockedNickname(p.nickname))unique.set(p.user_id,p.nickname)});state.online=[...unique.entries()].map(([id,nickname])=>({id,nickname}));$('#online-count').textContent=state.online.length;renderLeaderboard();el.innerHTML=state.online.length?state.online.map(p=>`<div class="online-person"><span class="avatar">${escapeHtml((p.nickname||'?').slice(0,1).toUpperCase())}</span><b>${escapeHtml(p.nickname)}</b>${p.id===user.id?'<small>m</small>':''}<i></i></div>`).join(''):'<div class="empty">Chưa có ai online khác.</div>';}
 async function startQuiz(mode='chosen'){const ch=$('#chapter').value,lim=$('#limit').value,order=$('#order').value,startAt=Math.max(1,Number($('#start-number').value)||1);currentChapter=ch;setActivity('Đang chuẩn bị học',ch==='all'?'Tất cả 7 chương':`Chương ${ch}`);const buttons=[$('#start'),$('#continue'),$('#wrong-only')];buttons.forEach(b=>b.disabled=true);try{let arr=ch==='all'?[...questions]:questions.filter(q=>q.chapter===Number(ch));const {data,error}=await supabase.rpc('get_my_answered_questions',{p_chapter:ch==='all'?null:Number(ch)});if(error)throw error;const done=new Set(Array.isArray(data)?data:[]);if(mode==='wrong'){const {data:wrongData,error:wrongError}=await supabase.rpc('get_my_wrong_questions',{p_chapter:ch==='all'?null:Number(ch)});if(wrongError)throw wrongError;const wrong=new Set(Array.isArray(wrongData)?wrongData:[]);arr=arr.filter(q=>wrong.has(q.id));replayQuestionIds=new Set(arr.map(q=>q.id));}else if(mode==='resume'){arr=arr.filter(q=>!done.has(q.id));replayQuestionIds=new Set();}else{arr=arr.filter(q=>q.number>=startAt);replayQuestionIds=new Set(arr.filter(q=>done.has(q.id)).map(q=>q.id));}if(order==='random'&&mode!=='resume')arr.sort(()=>Math.random()-.5);if(lim!=='all')arr=arr.slice(0,Number(lim));if(!arr.length){toast(mode==='resume'?'Chương này đã làm hết câu hỏi chưa trả lời. M có thể bắt đầu lại từ câu 1.':mode==='wrong'?'Không có câu sai trong phạm vi đã chọn. Tuyệt vời!':'Không còn câu hỏi từ vị trí này.',true);return;}currentList=arr;currentIndex=0;answeredThisRun=new Set();$('#question-stage').classList.remove('hidden');$('.quiz-start-actions').classList.add('hidden');renderQuestion();}catch(err){toast('Không tải được tiến độ: '+(err.message||'Lỗi kết nối'),true);}finally{buttons.forEach(b=>b.disabled=false);}}
 function highlightQuestion(text=''){
- const safe=escapeHtml(text);
- const keys=[
-  'theo nghĩa rộng','theo nghĩa hẹp','nghĩa rộng','nghĩa hẹp',
-  'sứ mệnh lịch sử','giai cấp công nhân','chủ nghĩa xã hội khoa học',
-  'chủ nghĩa tư bản','chủ nghĩa xã hội','chủ nghĩa cộng sản',
-  'chủ nghĩa mác - lênin','chủ nghĩa mác–lênin','đảng cộng sản',
-  'lực lượng sản xuất','quan hệ sản xuất','phương thức sản xuất',
-  'kiến trúc thượng tầng','cơ sở hạ tầng','thời kỳ quá độ',
-  'liên minh công - nông - trí thức','liên minh giai cấp',
-  'dân chủ xã hội chủ nghĩa','nhà nước xã hội chủ nghĩa',
-  'đặc điểm','bản chất','vai trò','nguyên nhân','điều kiện',
-  'nội dung','mục tiêu','nhiệm vụ','chức năng','động lực',
-  'đối tượng','phương pháp','định nghĩa','khái niệm','biểu hiện',
-  'tác phẩm nào','của ai','ai là người','bao nhiêu','mấy bộ phận',
-  'đầu tiên','quan trọng nhất','chủ yếu','cơ bản','trực tiếp',
-  'không phải','ngoại trừ','sai','đúng','tất yếu','đặc trưng'
+ const raw=String(text||'');
+ const terms=[
+  'chủ nghĩa xã hội khoa học','chủ nghĩa xã hội','chủ nghĩa tư bản','chủ nghĩa cộng sản','chủ nghĩa mác - lênin','chủ nghĩa mác–lênin','mác - lênin','giai cấp công nhân','sứ mệnh lịch sử','đảng cộng sản','phong trào công nhân','lực lượng sản xuất','quan hệ sản xuất','phương thức sản xuất','kiến trúc thượng tầng','cơ sở hạ tầng','thời kỳ quá độ','liên minh công - nông - trí thức','liên minh giai cấp','dân chủ xã hội chủ nghĩa','nhà nước xã hội chủ nghĩa','nghĩa rộng','nghĩa hẹp','triết học mác - lênin','kinh tế chính trị',
+  'bản chất','đặc điểm','vai trò','nguyên nhân','điều kiện','nội dung','mục tiêu','nhiệm vụ','chức năng','động lực','đối tượng','phương pháp','khái niệm','định nghĩa','biểu hiện','đặc trưng','tính chất','quy luật','nguyên tắc','cơ sở','nguồn gốc','hình thức','kết cấu','mối quan hệ','ý nghĩa','vị trí','chủ thể','lực lượng','điều kiện ra đời','tiền đề','tác phẩm','tác giả','quan điểm','luận điểm','giai đoạn','thời đại','đầu tiên','quan trọng nhất','chủ yếu','cơ bản','trực tiếp','tất yếu','không phải','ngoại trừ','sai','đúng','bao nhiêu','mấy','ai','nào','theo nghĩa rộng','theo nghĩa hẹp'
  ];
- const pattern=new RegExp(keys.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\function renderQuestion(){')).join('|'),'giu');
- return safe.replace(pattern,m=>'<mark class="question-keyword">'+m+'</mark>');
+ const escaped=terms.sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ const re=new RegExp('('+escaped.join('|')+')','giu');
+ const safe=escapeHtml(raw);
+ return safe.replace(re,'<mark class="question-keyword">$1</mark>');
 }
 function renderQuestion(){const q=currentList[currentIndex],stage=$('#question-stage');if(q)setActivity('Đang học trắc nghiệm',`Chương ${q.chapter} · Câu ${q.number} · ${currentIndex+1}/${currentList.length}`);if(!q){setActivity('Vừa hoàn thành lượt học','Đã kết thúc bộ câu hỏi hiện tại');stage.innerHTML='<div class="complete"><div class="complete-icon">🏆</div><h2>Hoàn thành lượt luyện tập!</h2><p>Tiến độ đã được lưu. M có thể tiếp tục ở câu chưa làm hoặc quay lại câu đầu.</p><button id="again" class="primary">Quay lại chọn câu</button></div>';$('#again').onclick=()=>{stage.classList.add('hidden');$('.quiz-start-actions').classList.remove('hidden');};return;}
  stage.innerHTML=`<div class="q-meta"><span>CHƯƠNG ${q.chapter} · CÂU GỐC ${q.number}</span><b>${currentIndex+1}/${currentList.length}</b></div><div class="mini-track"><div style="width:${currentIndex/currentList.length*100}%"></div></div><h3 class="question-text">${highlightQuestion(q.question)}</h3><div class="options">${Object.entries(q.options).map(([k,v])=>`<button class="option" data-option="${k}"><span>${k}</span>${escapeHtml(v)}</button>`).join('')}</div><div id="answer-feedback"></div><div class="question-actions"><button id="quit" class="ghost">Kết thúc lượt</button><button id="next" class="primary" disabled>${currentIndex===currentList.length-1?'Hoàn thành':'Câu tiếp theo →'}</button></div>`;
