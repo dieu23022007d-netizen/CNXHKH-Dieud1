@@ -519,3 +519,13 @@
 .casino-live-history{display:flex;align-items:center;gap:9px;margin:11px 2px 7px;padding:8px;border:1px solid #e3c47c77;border-radius:10px;background:#26070d88}.casino-live-history>b{flex-shrink:0;font-size:8px;color:#f1d59d}.casino-live-history>div{display:flex;gap:5px;flex-wrap:wrap}#casino-bead-road span{width:21px;height:21px;display:grid;place-items:center;border-radius:50%;font-size:9px;font-weight:950;color:#fff}#casino-bead-road span.tai{background:#c83b4c}#casino-bead-road span.xiu{background:#3471b4}#casino-bead-road span.triple{background:#a47b31}
 .casino-live-table .casino-sidebets{border-color:#d9b56d;background:#3b0c17aa}.casino-live-table .casino-sidebets>b{color:#f6d68e}.casino-live-table .casino-sidebets button{border-color:#b88d50;background:#5a1a29;color:#ffebc1}.casino-live-table .casino-bet-controls{margin-top:8px}.casino-live-table .casino-bet-controls label{color:#f1d5a0}.casino-live-table .casino-bet-controls select,.casino-live-table .casino-bet-controls input{background:#fff1d6;color:#401a12;border-color:#c79d5d}.casino-live-table .casino-round-actions{justify-content:center}.casino-live-table .casino-round-actions button{border-color:#d4b16c;background:#3a101b;color:#f4dcae}
 @media(max-width:560px){.casino-live-table{padding:8px!important}.casino-live-board{gap:4px;padding:8px 5px;border-radius:32px}.casino-main-bet{min-height:130px;padding:7px 2px;border-radius:17px}.casino-main-bet b{font-size:22px}.casino-main-bet small{font-size:8px}.casino-main-bet strong{font-size:10px}.casino-dice-bowl{width:min(100%,116px)}.casino-round-clock{width:58px;height:58px}.casino-round-clock b{font-size:24px}.casino-live-icons span{width:26px;height:26px}.casino-pot-strip{font-size:8px}.casino-chip-row button{min-width:34px;padding:7px 6px}.casino-ticket-row{gap:5px}.casino-selected-bet{width:100%;text-align:center}.casino-live-history{align-items:flex-start;flex-direction:column}}
+
+/* Tách khu trò chơi khỏi giao diện học chính */
+.layout.games-open{display:block;max-width:1440px;margin:12px auto 60px}
+.layout.games-open .main-col{display:block;width:100%;max-width:none}
+.layout.games-open .main-col>:not(#game-panel){display:none!important}
+.layout.games-open .side-col{display:none!important}
+.layout.games-open #game-panel{display:block!important;width:100%;max-width:none;margin:0;padding:clamp(14px,2.5vw,28px);min-height:calc(100vh - 145px);box-sizing:border-box}
+.layout.games-open #game-panel.hidden{display:none!important}
+.layout.games-open .game-tabs{position:sticky;top:0;z-index:20;padding:10px 0;background:#fff;box-shadow:0 5px 12px #17213c0c}
+@media(max-width:700px){.layout.games-open{padding:0 12px}.layout.games-open #game-panel{padding:14px;border-radius:14px}}
