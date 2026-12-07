@@ -212,3 +212,7 @@
 
 /* Compact celebration: brief success message and quick fireworks. */
 .celebrate-win .celebration-message{animation-duration:1.15s!important;animation-delay:.08s!important}
+
+
+/* No celebration caption; show fireworks only. */
+.celebrate-win .celebration-message{display:none!important}
