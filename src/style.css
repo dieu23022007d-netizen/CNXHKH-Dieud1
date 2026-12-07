@@ -450,3 +450,15 @@
 .reaction-box.waiting{background:#e7a64a;color:#fff}
 .reaction-box.ready{background:#4f9c63;color:#fff;box-shadow:0 0 0 5px #4f9c6322}
 @media(max-width:520px){.game-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.game-tabs button{width:100%}.memory-board{gap:6px}.memory-card{border-radius:9px}}
+
+/* Shared global records under each mini-game */
+.game-leaderboard{margin:18px auto 4px;padding:14px;border:1px solid #dfe7d8;border-radius:14px;background:linear-gradient(145deg,#fbfcf7,#f1f5eb);max-width:560px}
+.game-lb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;color:#405236;font-size:12px}
+.game-lb-head span{font-size:10px;color:#84917a;font-weight:600}
+.game-leaderboard ol{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.game-leaderboard li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;background:#fff;color:#45533e;font-size:11px}
+.game-leaderboard li:nth-child(-n+3){background:#fff8df}
+.game-lb-rank{font-weight:900;text-align:center}
+.game-leaderboard li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-leaderboard li strong{color:#3f6544;font-size:11px;font-variant-numeric:tabular-nums}
+.game-lb-empty{margin:8px 0 2px;text-align:center;color:#8a9681;font-size:11px;line-height:1.6}
