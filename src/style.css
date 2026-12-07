@@ -226,3 +226,20 @@
 /* Performance: transparent overlay, no full-screen dimming or expensive filters. */
 .answer-celebration.celebrate-win{background:transparent!important;backdrop-filter:none!important}
 .firework-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* 2048 mini game */
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.game-card{margin:18px 0;padding:22px;border:1px solid #e5eaf4;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+.game-intro{margin:8px 0 16px;color:#64748b;line-height:1.5}
+.game-scorebar{display:flex;align-items:center;gap:10px;margin:12px 0 16px}
+.game-scorebar>div{min-width:88px;padding:9px 13px;border-radius:12px;background:#f1f5f9;display:flex;flex-direction:column;gap:2px}
+.game-scorebar small{font-size:10px;font-weight:800;letter-spacing:.08em;color:#64748b}
+.game-scorebar b{font-size:21px;font-variant-numeric:tabular-nums}
+.game-scorebar button{margin-left:auto}
+.game-board{width:min(100%,420px);aspect-ratio:1;margin:0 auto;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:16px;background:#9b8e80;touch-action:none;user-select:none}
+.game-tile{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;background:#eee4da;color:#776e65;font-size:clamp(20px,5vw,34px);font-weight:900;font-variant-numeric:tabular-nums}
+.tile-empty{background:rgba(238,228,218,.32)}
+.tile-2{background:#eee4da;color:#776e65}.tile-4{background:#ede0c8;color:#776e65}.tile-8{background:#f2b179;color:#fff}.tile-16{background:#f59563;color:#fff}.tile-32{background:#f67c5f;color:#fff}.tile-64{background:#f65e3b;color:#fff}.tile-128{background:#edcf72;color:#fff;font-size:clamp(17px,4vw,28px)}.tile-256{background:#edcc61;color:#fff;font-size:clamp(17px,4vw,28px)}.tile-512{background:#edc850;color:#fff;font-size:clamp(17px,4vw,28px)}.tile-1024,.tile-2048{background:#edc53f;color:#fff;font-size:clamp(14px,3.5vw,24px);box-shadow:0 0 14px rgba(255,210,70,.35)}
+.game-help{text-align:center;margin:14px 0 4px;color:#64748b;font-size:13px}
+.game-status{min-height:24px;text-align:center;font-weight:800;color:#b7791f;margin-top:8px}
+@media(max-width:600px){.topbar-actions{gap:4px}.game-card{padding:14px}.game-board{gap:6px;padding:6px}.game-scorebar>div{min-width:72px}.game-scorebar b{font-size:18px}}
