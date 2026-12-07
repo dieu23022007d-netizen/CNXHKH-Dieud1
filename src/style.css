@@ -428,3 +428,6 @@
 
 /* Highlight từ khóa trọng tâm trong câu hỏi CNXHKH */
 .question-text .question-keyword{background:linear-gradient(transparent 8%,#ffe66d 8%,#ffe66d 92%,transparent 92%);color:#352b08;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:800;}
+
+/* Dùng chung highlight vàng cho từ khóa ở phần giải thích và mẹo nhớ */
+.theory .question-keyword,.memory-tip .question-keyword{background:linear-gradient(transparent 8%,#ffe66d 8%,#ffe66d 92%,transparent 92%);color:#352b08;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:800;}
