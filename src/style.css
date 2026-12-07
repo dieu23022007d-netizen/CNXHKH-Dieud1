@@ -222,3 +222,7 @@
 .memory-tip{margin-top:14px;padding:12px 14px;border:1px solid rgba(245,158,11,.32);border-radius:12px;background:rgba(245,158,11,.08)}
 .memory-tip b{display:block;margin-bottom:5px;color:#b7791f;font-size:12px;letter-spacing:.05em}
 .memory-tip p{margin:0;line-height:1.6}
+
+/* Performance: transparent overlay, no full-screen dimming or expensive filters. */
+.answer-celebration.celebrate-win{background:transparent!important;backdrop-filter:none!important}
+.firework-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
