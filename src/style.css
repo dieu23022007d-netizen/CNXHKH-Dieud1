@@ -708,3 +708,12 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .casino-football-panel .casino-panel{margin-top:14px;background:#fff}
 @media(max-width:900px){.football-markets{grid-template-columns:1fr}.football-bet-box{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.football-teams{gap:6px}.football-teams>div{font-size:12px}.football-teams>div span{font-size:28px}.football-bet-box{grid-template-columns:1fr 1fr}.football-bet-box button{width:100%}}
+
+
+/* Global player leaderboard: keep it visible above the casino table */
+.casino-player-ranking-top{margin:12px 0 14px;display:block!important;visibility:visible!important;}
+.casino-ranking-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.casino-ranking-title h3{margin:0 0 5px;color:#e8d18f;font-size:14px;letter-spacing:.04em;}
+.casino-ranking-title .casino-disclaimer{margin-bottom:8px;}
+.casino-player-ranking-top .game-leaderboard{min-height:54px;}
+@media(max-width:700px){.casino-player-ranking-top{padding:12px}.casino-ranking-title{align-items:center}}
