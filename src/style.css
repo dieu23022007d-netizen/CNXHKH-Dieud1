@@ -208,3 +208,7 @@
 
 /* Compact celebration timing: short bursts and quick congratulatory message. */
 .celebrate-win .celebration-message{animation:celebration-pop 1.25s .12s ease both!important}
+
+
+/* Compact celebration: brief success message and quick fireworks. */
+.celebrate-win .celebration-message{animation-duration:1.15s!important;animation-delay:.08s!important}
