@@ -98,29 +98,38 @@ function fallbackExplanation(q,right){
 }
 async function answer(q,choice){const buttons=[...document.querySelectorAll('.option')];buttons.forEach(b=>b.disabled=true);const feedback=$('#answer-feedback');feedback.innerHTML='<div class="feedback pending">Đang chấm bài…</div>';try{const replay=replayQuestionIds.has(q.id);const {data,error}=await supabase.rpc(replay?'check_answer':'submit_answer',{p_question_id:q.id,p_selected_option:choice});if(error)throw error;const result=data;const right=result.correct_options||[];const selected=choice;const correct=result.is_correct;celebrateAnswer(correct);answeredThisRun.add(q.id);buttons.forEach(b=>{const k=b.dataset.option;if(right.includes(k))b.classList.add('correct');if(k===selected&&!correct)b.classList.add('incorrect');});const theory=(q.explain||[]).map((x,i)=>`<div class="theory ${i>0?'learning-note':''}"><small>${escapeHtml(x.source||'Tài liệu ôn tập')}${x.page?` · trang ${x.page}`:''}</small><p>${escapeHtml(x.text)}</p></div>`).join('');const explanation=theory||`<div class="theory"><small>Giải thích theo nội dung câu hỏi và đáp án trong bộ 1.300 câu</small><p>${escapeHtml(fallbackExplanation(q,right))}</p></div>`;const tip=memoryTip(q,right);feedback.innerHTML=`<div class="feedback ${correct?'good':'bad'}"><b>${replay?'🔁 Luyện lại — kết quả lượt này không thay đổi điểm cũ. ':''}${correct?'✓ Chính xác!':'✕ Chưa chính xác.'}</b><p>Đáp án đúng: <strong>${right.join(', ')}</strong></p><div class="learning-heading">📖 Vì sao đáp án này đúng?</div>${explanation}<div class="memory-tip"><b>🧠 MẸO NHỚ</b><p>${escapeHtml(tip)}</p></div></div>`;$('#next').disabled=false;if(!replay){profile.total_answered=result.total_answered;profile.correct_count=result.correct_count;updateStats();refreshLeaderboard();}}catch(err){buttons.forEach(b=>b.disabled=false);feedback.innerHTML=`<div class="feedback bad">Không gửi được đáp án: ${escapeHtml(err.message)}. Kiểm tra kết nối rồi thử lại.</div>`;}}
 function celebrateAnswer(correct){
- // Tài khoản có biệt danh Tuấn không hiển thị hiệu ứng đúng/sai.
+ // Tài khoản có biệt danh tuấn không hiển thị hiệu ứng.
  if(String(profile?.nickname||'').trim()==='tuấn')return;
  const old=document.querySelector('.answer-celebration');if(old)old.remove();
  const layer=document.createElement('div');layer.className='answer-celebration '+(correct?'celebrate-win':'celebrate-lose');
- if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),1300);return;}
- const scene=document.createElement('div');scene.className='firework-scene';
- const canvas=document.createElement('canvas');canvas.className='firework-canvas';scene.appendChild(canvas);
- layer.appendChild(scene);document.body.appendChild(layer);
- const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,raf=0;
- const resize=()=>{dpr=Math.min(2,window.devicePixelRatio||1);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
- resize();window.addEventListener('resize',resize,{passive:true});
- const particles=[];const bursts=[{t:80,x:.32,y:.38,n:55,r:.88},{t:320,x:.69,y:.31,n:65,r:.8},{t:560,x:.51,y:.42,n:80,r:1.02}];
- let fired=new Set(),startTime=performance.now(),alive=true;
- function burst(b){for(let i=0;i<b.n;i++){const u=Math.random()*2-1,theta=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),speed=(2.2+Math.random()*4.6)*b.r;particles.push({x:b.x*w,y:b.y*h,z:(Math.random()-.5)*1.8,vx:Math.cos(theta)*s*speed,vy:Math.sin(theta)*s*speed,vz:u*speed,life:1,max:.48+Math.random()*.42,age:0,size:.7+Math.random()*2.1,hue:Math.random()<.78?([38,43,48,52][Math.floor(Math.random()*4)]):[18,28,58][Math.floor(Math.random()*3)],tw:Math.random()*6.28,trail:[]});}}
- function frame(now){if(!alive)return;const elapsed=now-startTime;ctx.clearRect(0,0,w,h);
+ if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),900);return;}
+ const canvas=document.createElement('canvas');canvas.className='firework-canvas';layer.appendChild(canvas);document.body.appendChild(layer);
+ const ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,raf=0,alive=true,last=0;
+ // Giới hạn độ phân giải canvas để giảm tải GPU/CPU trên máy yếu.
+ const resize=()=>{w=innerWidth;h=innerHeight;canvas.width=Math.max(1,Math.floor(w));canvas.height=Math.max(1,Math.floor(h));};
+ resize();
+ const particles=[];
+ const bursts=[{t:0,x:.32,y:.38,n:28},{t:230,x:.69,y:.31,n:32},{t:460,x:.51,y:.42,n:38}];
+ const fired=new Set(),started=performance.now();
+ function burst(b){for(let i=0;i<b.n;i++){const angle=Math.random()*Math.PI*2,speed=1.4+Math.random()*3.1;particles.push({x:b.x*w,y:b.y*h,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,age:0,life:35+Math.random()*20,r:1+Math.random()*1.5,hue:[38,44,50,55,18,28][Math.floor(Math.random()*6)]});}}
+ function frame(now){
+  if(!alive)return;
+  const elapsed=now-started,step=last?Math.min(1.8,(now-last)/16.67):1;last=now;
+  ctx.clearRect(0,0,w,h);
   bursts.forEach((b,i)=>{if(elapsed>=b.t&&!fired.has(i)){fired.add(i);burst(b);}});
-  // Subtle smoke clouds make the bursts feel volumetric rather than flat.
-  particles.forEach(p=>{p.age+=1/60;p.life=Math.max(0,1-p.age/p.max);p.trail.push([p.x,p.y]);if(p.trail.length>5)p.trail.shift();p.x+=p.vx;p.y+=p.vy;p.z+=p.vz*.018;p.vx*=.986;p.vy=p.vy*.986+.028;p.vz*=.986;});
-  for(const p of particles){if(p.life<=0)continue;const perspective=420/(420+p.z*38),x=(p.x-w*.5)*perspective+w*.5,y=(p.y-h*.5)*perspective+h*.5;const alpha=Math.min(1,p.life*1.8);ctx.save();ctx.globalAlpha=alpha*.72;ctx.strokeStyle='hsla('+p.hue+',100%,72%,.9)';ctx.lineWidth=Math.max(.6,p.size*perspective);ctx.shadowBlur=12;ctx.shadowColor='hsla('+p.hue+',100%,60%,.9)';if(p.trail.length>1){ctx.beginPath();p.trail.forEach((pt,j)=>{const q=420/(420+p.z*38);const tx=(pt[0]-w*.5)*q+w*.5,ty=(pt[1]-h*.5)*q+h*.5;j?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty);});ctx.stroke();}ctx.globalAlpha=alpha;ctx.fillStyle=p.age<.18?'#fff8d7':'hsl('+p.hue+',100%,'+(58+Math.sin(p.tw+elapsed*.025)*12)+'%)';ctx.beginPath();ctx.arc(x,y,Math.max(.45,p.size*perspective),0,Math.PI*2);ctx.fill();ctx.restore();}
-  for(let i=particles.length-1;i>=0;i--)if(particles[i].life<=0)particles.splice(i,1);
-  if(elapsed<2150||particles.length){raf=requestAnimationFrame(frame);}else{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();}
+  ctx.globalCompositeOperation='lighter';
+  for(let i=particles.length-1;i>=0;i--){
+   const p=particles[i];p.age+=step;p.x+=p.vx*step;p.y+=p.vy*step;p.vx*=Math.pow(.975,step);p.vy=(p.vy+.035)*Math.pow(.975,step);
+   const alpha=Math.max(0,1-p.age/p.life);
+   if(alpha<=0){particles.splice(i,1);continue;}
+   ctx.globalAlpha=alpha;ctx.fillStyle='hsl('+p.hue+',100%,65%)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  if(elapsed<1550||particles.length)raf=requestAnimationFrame(frame);else cleanup();
  }
- raf=requestAnimationFrame(frame);setTimeout(()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();},2450);
+ function cleanup(){if(!alive)return;alive=false;cancelAnimationFrame(raf);layer.remove();}
+ raf=requestAnimationFrame(frame);
+ setTimeout(cleanup,1800);
 }
 function updateStats(){if(!profile)return;$('#answered').textContent=profile.total_answered;$('#correct').textContent=profile.correct_count;$('#score').innerHTML=`${points(profile.correct_count)}<i>/10</i>`;$('#percent').textContent=(profile.total_answered/1299*100).toFixed(1)+'%';$('#progress-fill').style.width=Math.min(100,profile.total_answered/1299*100)+'%';$('#remaining').textContent=`Còn ${Math.max(0,1299-profile.total_answered)} câu`;}
 async function boot(){if(!configured){renderLogin();$('#app').insertAdjacentHTML('beforeend',`<div class="setup-banner"><b>Chưa kết nối cơ sở dữ liệu.</b> Làm theo file README để cấu hình Supabase rồi chạy lại trang.</div>`);return;}supabase=createClient(supabaseUrl,supabaseKey);try{const {data:{session}}=await supabase.auth.getSession();if(session?.user){user=session.user;const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).maybeSingle();if(!error&&data){if(isBlockedNickname(data.nickname)){await supabase.auth.signOut();localStorage.removeItem('cnx_name');renderLogin();toast('Tài khoản có biệt danh chứa “Trang” không được phép tham gia.',true);return;}profile=data;renderApp();refreshLeaderboard();startPresence();return;}}}catch(e){console.warn(e)}renderLogin();}
