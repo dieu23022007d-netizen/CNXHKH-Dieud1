@@ -434,3 +434,19 @@
 
 /* Highlight vàng rõ hơn trong nội dung giải thích */
 .theory mark.question-keyword,.memory-tip mark.question-keyword{background:#ffe66d!important;color:#352b08!important;border-radius:3px;padding:0 .16em;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+
+/* Mini-game selector and additional casual games */
+.game-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px}
+.game-tabs button{border:1px solid #dce4d4;background:#f2f5ed;color:#53634b;border-radius:11px;padding:9px 13px;font-weight:800;font-size:12px;cursor:pointer}
+.game-tabs button.active{background:#3f6544;color:#fff;border-color:#3f6544}
+.mini-game{padding-top:2px}
+.mini-game-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#53634b;font-size:13px}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,440px);margin:14px auto}
+.memory-card{aspect-ratio:1;border:0;border-radius:13px;background:linear-gradient(145deg,#769656,#527447);color:white;font-size:clamp(23px,5vw,38px);font-weight:800;box-shadow:0 3px 0 #3d5c36;cursor:pointer;transition:transform .12s,background .12s}
+.memory-card.flipped{background:#f0f3e8;box-shadow:inset 0 0 0 2px #9eaf8d;transform:scale(.97)}
+.memory-card.matched{background:#e0ecd8;box-shadow:inset 0 0 0 2px #86a978;cursor:default}
+.snake-canvas{display:block;width:min(100%,360px);height:auto;margin:12px auto;border:5px solid #d8e1ce;border-radius:13px;background:#f0f3e8;touch-action:none}
+.reaction-box{display:flex;align-items:center;justify-content:center;text-align:center;min-height:170px;border-radius:16px;background:#edf1e7;color:#4c6043;font-size:clamp(20px,4vw,30px);font-weight:900;margin:16px 0;cursor:pointer;user-select:none}
+.reaction-box.waiting{background:#e7a64a;color:#fff}
+.reaction-box.ready{background:#4f9c63;color:#fff;box-shadow:0 0 0 5px #4f9c6322}
+@media(max-width:520px){.game-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.game-tabs button{width:100%}.memory-board{gap:6px}.memory-card{border-radius:9px}}
