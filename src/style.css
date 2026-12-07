@@ -529,3 +529,13 @@
 .layout.games-open #game-panel.hidden{display:none!important}
 .layout.games-open .game-tabs{position:sticky;top:0;z-index:20;padding:10px 0;background:#fff;box-shadow:0 5px 12px #17213c0c}
 @media(max-width:700px){.layout.games-open{padding:0 12px}.layout.games-open #game-panel{padding:14px;border-radius:14px}}
+
+/* Dedicated game view: body class is toggled by the game button */
+body.games-open .layout{display:block!important;max-width:1440px!important;width:100%!important;margin:12px auto 60px!important}
+body.games-open .layout>.main-col{display:block!important;width:100%!important;max-width:none!important}
+body.games-open .layout>.main-col>*:not(#game-panel){display:none!important}
+body.games-open .layout>.side-col{display:none!important}
+body.games-open #game-panel{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:none!important;min-height:calc(100vh - 145px);margin:0!important;box-sizing:border-box}
+body.games-open #game-panel.hidden{display:block!important}
+body.games-open #game-panel>.game-tabs{position:sticky;top:0;z-index:30;padding:10px 0;background:#fff}
+@media(max-width:700px){body.games-open .layout{padding:0 12px!important}body.games-open #game-panel{padding:14px!important}}
