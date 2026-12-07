@@ -462,3 +462,15 @@
 .game-leaderboard li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .game-leaderboard li strong{color:#3f6544;font-size:11px;font-variant-numeric:tabular-nums}
 .game-lb-empty{margin:8px 0 2px;text-align:center;color:#8a9681;font-size:11px;line-height:1.6}
+
+
+/* Survival sandbox */
+.survival-stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px auto;color:#405b39;font-size:13px}
+.survival-stats b{padding:8px 11px;border:1px solid #dce7d5;border-radius:10px;background:#f5f8f0}
+.survival-canvas{display:block;width:min(100%,540px);height:auto;margin:12px auto;border:5px solid #536d43;border-radius:12px;background:#78aa5c;image-rendering:pixelated;touch-action:none}
+.survival-help{text-align:center;color:#78856e;font-size:11px;margin:8px 0}
+.survival-pad{display:none;justify-content:center;margin:12px auto}
+.survival-pad>div{display:grid;grid-template-columns:repeat(3,48px);gap:5px}
+.survival-pad button{height:43px;border:1px solid #cbd8c2;border-radius:10px;background:#eef4e9;color:#405b39;font-weight:900;touch-action: manipulation}
+.survival-pad>button{align-self:start;margin-right:5px}
+@media(max-width:700px){.survival-pad{display:flex}}
