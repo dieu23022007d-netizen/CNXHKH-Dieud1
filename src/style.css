@@ -620,3 +620,12 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
  .main-col>#quiz-area .quiz-start-actions{grid-template-columns:1fr!important}
  .main-col>#quiz-area .quiz-start-actions button{min-height:64px!important}
 }
+
+
+/* Explicit left-column sequence: stats -> progress -> study challenge -> leaderboard. */
+.main-col>.score-grid{order:1!important}
+.main-col>.progress-card{order:2!important}
+.main-col>#quiz-area{order:3!important}
+.main-col>.leader-card{order:4!important}
+.main-col>#game-panel{order:5!important}
+.main-col>#chess-panel{order:6!important}
