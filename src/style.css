@@ -204,3 +204,7 @@
 .firework-scene{background:transparent!important}
 .celebrate-win .celebration-message{top:78%!important;left:50%!important;transform:translateX(-50%)!important;z-index:20!important;opacity:0;animation:celebration-pop 2.2s .35s ease both!important}
 @media(max-width:600px){.celebrate-win .celebration-message{top:80%!important;font-size:18px!important;padding:12px 16px!important}}
+
+
+/* Compact celebration timing: short bursts and quick congratulatory message. */
+.celebrate-win .celebration-message{animation:celebration-pop 1.25s .12s ease both!important}
