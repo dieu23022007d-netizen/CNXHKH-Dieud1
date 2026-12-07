@@ -541,3 +541,10 @@ body.games-open #game-panel>.game-tabs{position:sticky;top:0;z-index:30;padding:
 @media(max-width:700px){body.games-open .layout{padding:0 12px!important}body.games-open #game-panel{padding:14px!important}}
 
 body.games-open .app-meme-banner{display:none!important}
+
+
+/* Keep casino/NPC widgets out of the CNXHKH study homepage. Show only in the games view. */
+.casino-sidebar,.casino-lower-grid,#lb-casino,.casino-footnote{display:none!important}
+body.games-open .casino-sidebar{display:grid!important}
+body.games-open .casino-lower-grid{display:grid!important}
+body.games-open #lb-casino,body.games-open .casino-footnote{display:block!important}
