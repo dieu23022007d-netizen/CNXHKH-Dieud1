@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
-    "chess.js": "^1.4.0"
+    "chess.js": "^1.4.0",
+    "three": "^0.174.0"
   },
   "devDependencies": {
     "vite": "^6.1.0"
