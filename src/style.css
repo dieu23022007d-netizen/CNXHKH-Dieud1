@@ -548,3 +548,10 @@ body.games-open .app-meme-banner{display:none!important}
 body.games-open .casino-sidebar{display:grid!important}
 body.games-open .casino-lower-grid{display:grid!important}
 body.games-open #lb-casino,body.games-open .casino-footnote{display:block!important}
+
+
+/* Put the study challenge card back on the home screen, immediately after progress. */
+.main-col{display:flex!important;flex-direction:column!important}
+.main-col>#quiz-area{order:3!important}
+.main-col>#game-panel{order:4!important}
+.main-col>#chess-panel{order:5!important}
