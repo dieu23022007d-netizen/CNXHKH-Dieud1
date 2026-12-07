@@ -326,7 +326,7 @@ function celebrateAnswer(correct,streak=0){
  const old=document.querySelector('.answer-celebration');if(old)old.remove();
  const layer=document.createElement('div');layer.className='answer-celebration '+(correct?'celebrate-win':'celebrate-lose');
  if(!correct){const msg=document.createElement('div');msg.className='wrong-message';msg.textContent='NGU VL 😭';layer.appendChild(msg);document.body.appendChild(layer);setTimeout(()=>layer.remove(),900);return;}
- const canvas=document.createElement('canvas');canvas.className='firework-canvas';layer.appendChild(canvas);const streakMsg=document.createElement('div');streakMsg.className='streak-celebration';streakMsg.textContent=streak>=2?`🔥 ${streak} CÂU ĐÚNG LIÊN TIẾP!`:'🎉 Chính xác! Khởi động chuỗi nào!';layer.appendChild(streakMsg);document.body.appendChild(layer);
+ const canvas=document.createElement('canvas');canvas.className='firework-canvas';layer.appendChild(canvas);if(streak>=5){const streakMsg=document.createElement('div');streakMsg.className='streak-celebration';streakMsg.textContent=`🔥 ${streak} CÂU ĐÚNG LIÊN TIẾP!`;layer.appendChild(streakMsg);}document.body.appendChild(layer);
  const ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,raf=0,alive=true,last=0;
  // Giới hạn độ phân giải canvas để giảm tải GPU/CPU trên máy yếu.
  const resize=()=>{w=innerWidth;h=innerHeight;canvas.width=Math.max(1,Math.floor(w));canvas.height=Math.max(1,Math.floor(h));};
