@@ -59,7 +59,7 @@ function chessEvaluate(g){
  return score;
 }
 function chessSearch(g,depth,alpha,beta,ply=0){
- if(g.isCheckmate())return g.turn()==='b'?-100000+ply:100000-ply;
+ if(g.isCheckmate())return g.turn()==='b'?100000-ply:-100000+ply;
  if(g.isDraw())return 0;
  if(depth<=0)return chessEvaluate(g);
  const maximizing=g.turn()==='b',moves=g.moves({verbose:true}).sort((a,b)=>(b.captured?chessValue[b.captured]:0)+(b.promotion?800:0)-((a.captured?chessValue[a.captured]:0)+(a.promotion?800:0)));
