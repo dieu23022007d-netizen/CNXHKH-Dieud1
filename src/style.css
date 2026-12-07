@@ -555,3 +555,29 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .main-col>#quiz-area{order:3!important}
 .main-col>#game-panel{order:4!important}
 .main-col>#chess-panel{order:5!important}
+
+
+/* Large study challenge card in the left/main column */
+.main-col>#quiz-area{
+  order:3!important;
+  width:100%;
+  padding:clamp(26px,3vw,38px)!important;
+  min-height:360px;
+  border-radius:24px;
+}
+.main-col>#quiz-area .quiz-head h2{font-size:clamp(26px,3vw,34px);margin-top:8px}
+.main-col>#quiz-area .quiz-head .eyebrow{font-size:12px}
+.main-col>#quiz-area .live-dot{font-size:11px;padding:9px 13px}
+.main-col>#quiz-area .controls{gap:16px;margin:28px 0 22px}
+.main-col>#quiz-area .controls label{font-size:13px;gap:10px}
+.main-col>#quiz-area .controls select,
+.main-col>#quiz-area .controls input{font-size:14px;padding:15px 13px;min-height:52px;border-radius:13px}
+.main-col>#quiz-area .quiz-start-actions{gap:14px}
+.main-col>#quiz-area .quiz-start-actions button{min-height:112px;padding:20px 16px;font-size:clamp(15px,1.4vw,19px);line-height:1.45;border-radius:16px}
+.main-col>.leader-card{order:4!important}
+@media(max-width:700px){
+ .main-col>#quiz-area{padding:20px!important;min-height:0}
+ .main-col>#quiz-area .controls{grid-template-columns:1fr 1fr;gap:10px}
+ .main-col>#quiz-area .quiz-start-actions{grid-template-columns:1fr}
+ .main-col>#quiz-area .quiz-start-actions button{min-height:64px}
+}
