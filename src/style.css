@@ -629,3 +629,17 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .main-col>.leader-card{order:4!important}
 .main-col>#game-panel{order:5!important}
 .main-col>#chess-panel{order:6!important}
+
+
+/* Hard-set desktop columns: all study content left, community/admin widgets right. */
+@media(min-width:901px){
+  .layout{display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;align-items:start!important}
+  .layout>.main-col{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;grid-column:1!important}
+  .layout>.side-col{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;grid-column:2!important}
+  .main-col>.score-grid{order:1!important;width:100%!important}
+  .main-col>.progress-card{order:2!important;width:100%!important}
+  .main-col>#quiz-area{order:3!important;width:100%!important}
+  .main-col>.leader-card{order:4!important;width:100%!important}
+  .side-col>.online-card,.side-col>.tips-card,.side-col>.rules-card{width:100%!important}
+  .side-col>#admin-activity-card{width:100%!important}
+}
