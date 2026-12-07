@@ -581,3 +581,17 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
  .main-col>#quiz-area .quiz-start-actions{grid-template-columns:1fr}
  .main-col>#quiz-area .quiz-start-actions button{min-height:64px}
 }
+
+
+/* Restore the original two-column layout. Only the study challenge moves to the right. */
+.main-col{display:grid!important;flex-direction:initial!important}
+.main-col>#game-panel,.main-col>#chess-panel,.main-col>.leader-card{order:initial!important}
+.side-col>#quiz-area{order:0!important;padding:23px!important;min-height:0!important;border-radius:20px!important}
+.side-col>#quiz-area .quiz-head h2{font-size:20px!important;margin-top:4px!important}
+.side-col>#quiz-area .quiz-head .eyebrow{font-size:10px!important}
+.side-col>#quiz-area .live-dot{font-size:9px!important;padding:7px 10px!important}
+.side-col>#quiz-area .controls{gap:10px!important;margin:24px 0 16px!important;grid-template-columns:1fr 1fr!important}
+.side-col>#quiz-area .controls label{font-size:10px!important;gap:8px!important}
+.side-col>#quiz-area .controls select,.side-col>#quiz-area .controls input{font-size:11px!important;padding:11px 9px!important;min-height:0!important;border-radius:10px!important}
+.side-col>#quiz-area .quiz-start-actions{gap:10px!important;grid-template-columns:1fr!important}
+.side-col>#quiz-area .quiz-start-actions button{min-height:64px!important;padding:13px 12px!important;font-size:14px!important;line-height:1.35!important;border-radius:12px!important}
