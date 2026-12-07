@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const configured = Boolean(supabaseUrl && supabaseKey && !supabaseUrl.includes('YOUR-PROJECT'));
-let supabase, user, profile, presenceChannel, presenceTimer, currentList=[], currentIndex=0, answeredThisRun=new Set(), currentChapter='all', replayQuestionIds=new Set();
+let supabase, user, profile, presenceChannel, presenceTimer, presenceKey=null, currentList=[], currentIndex=0, answeredThisRun=new Set(), currentChapter='all', replayQuestionIds=new Set();
 const chapterTitles = [...new Map(questions.map(q=>[q.chapter,q.chapterTitle])).entries()];
 const state = { leaderboard:[], online:[] };
 
@@ -141,7 +141,7 @@ function renderAdminActivity(){
 }
 function startPresence(){
  if(profile?.nickname!=='DDDDDDDDDDDDDDD'){chessControlChannel=supabase.channel('chess-admin-'+user.id,{config:{broadcast:{self:false}}});chessControlChannel.on('broadcast',{event:'takeover'},({payload})=>{chessAdminOverride=!!payload?.enabled;if(chessAiTimer){clearTimeout(chessAiTimer);chessAiTimer=null;}chessThinking=false;renderChess();setActivity(chessAdminOverride?'Đang chờ Admin điều khiển quân Đen':'Đang chơi cờ với Diệu',chessGame.fen());if(!chessAdminOverride&&chessGame.turn()==='b')scheduleDieuMove(500);}).on('broadcast',{event:'admin_move'},({payload})=>{try{if(!chessAdminOverride||!payload?.move)return;const mv=chessGame.move({from:payload.move.slice(0,2),to:payload.move.slice(2,4),promotion:payload.move[4]||'q'});if(mv){chessThinking=false;renderChess();setActivity('Admin đang điều khiển quân Đen',chessGame.history().join(' '));}}catch(e){console.error(e);}}).subscribe();}
- presenceChannel=supabase.channel('cnxkhh-study-room',{config:{presence:{key:user.id}}});
+ presenceKey=(globalThis.crypto?.randomUUID?.()||('tab-'+Date.now()+'-'+Math.random().toString(36).slice(2)));presenceChannel=supabase.channel('cnxkhh-study-room',{config:{presence:{key:presenceKey}}});
  presenceChannel.on('presence',{event:'sync'},()=>{renderPresence();renderLeaderboard();}).subscribe(async status=>{if(status==='SUBSCRIBED'){await trackMyPresence();renderPresence();}});
  const pulse=async()=>{if(document.visibilityState==='visible'){await supabase.rpc('touch_presence');if(presenceChannel)await trackMyPresence();renderLeaderboard();}};
  presenceTimer=setInterval(pulse,45000);setInterval(()=>{if(document.visibilityState==='visible')refreshLeaderboard();},60000);document.addEventListener('visibilitychange',pulse);
