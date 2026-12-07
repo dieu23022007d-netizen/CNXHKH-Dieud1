@@ -397,3 +397,16 @@
  .chess-square>span{font-size:clamp(25px,7.5vw,41px)!important}
  .chess-square i,.chess-square em{font-size:8px!important}
 }
+
+
+/* Illustrated SVG chess pieces */
+.chess-square>img.white-piece,.chess-square>img.black-piece{
+ display:block;width:88%;height:88%;object-fit:contain;
+ position:relative;z-index:1;transform:none!important;
+ -webkit-text-stroke:0!important;text-shadow:none!important;
+ filter:drop-shadow(0 2px 1px #20251b55)!important;
+ user-select:none;pointer-events:none;
+}
+.chess-square>img.black-piece{filter:drop-shadow(0 2px 1px #20251b66) contrast(1.08)!important}
+.chess-square:hover>img{transform:translateY(-2px) scale(1.04)!important}
+@media(max-width:600px){.chess-square>img.white-piece,.chess-square>img.black-piece{width:92%;height:92%}}
