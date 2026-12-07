@@ -31,7 +31,9 @@ begin
   if p_game = '2048' and (p_value < 0 or p_value > 2000000) then raise exception 'Điểm 2048 không hợp lệ.'; end if;
   if p_game = 'snake' and (p_value < 0 or p_value > 10000) then raise exception 'Điểm rắn săn mồi không hợp lệ.'; end if;
   if p_game = 'memory' and (p_value < 8 or p_value > 500) then raise exception 'Số lượt lật thẻ không hợp lệ.'; end if;
-  if p_game = 'reaction' and (p_value < 100 or p_value > 5000) then raise exception 'Thời gian phản xạ không hợp lệ.'; end if;\n  if p_game = 'football' and (p_value < 0 or p_value > 100) then raise exception 'Số bàn thắng không hợp lệ.'; end if;\n  if p_game = 'casino' and (p_value < 0 or p_value > 100000000) then raise exception 'Số xu ảo không hợp lệ.'; end if;
+  if p_game = 'reaction' and (p_value < 100 or p_value > 5000) then raise exception 'Thời gian phản xạ không hợp lệ.'; end if;
+  if p_game = 'football' and (p_value < 0 or p_value > 100) then raise exception 'Số bàn thắng không hợp lệ.'; end if;
+  if p_game = 'casino' and (p_value < 0 or p_value > 100000000) then raise exception 'Số xu ảo không hợp lệ.'; end if;
 
   insert into public.game_records(participant_id, game_key, best_value)
   values(v_user, p_game, p_value)
