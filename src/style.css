@@ -410,3 +410,18 @@
 .chess-square>img.black-piece{filter:drop-shadow(0 2px 1px #20251b66) contrast(1.08)!important}
 .chess-square:hover>img{transform:translateY(-2px) scale(1.04)!important}
 @media(max-width:600px){.chess-square>img.white-piece,.chess-square>img.black-piece{width:92%;height:92%}}
+
+
+/* Admin chess live monitor and takeover board */
+.admin-chess-monitor{margin-top:18px;padding:14px;border:1px solid #d9e1ce;border-radius:15px;background:#f7f8f1}
+.admin-chess-monitor h3{margin:0 0 10px;font-size:15px;color:#34452d}
+.admin-chess-players{display:grid;gap:7px;font-size:12px;color:#66745d}
+.admin-chess-players .ghost{margin-top:6px}
+.admin-chess-board{width:min(100%,360px);margin:12px auto;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #a7ad91;border-radius:7px;overflow:hidden}
+.admin-chess-board button{aspect-ratio:1;border:0;border-radius:0;padding:0;background:#769656;color:#20251b;font-family:"Segoe UI Symbol",serif;font-size:clamp(19px,4vw,34px);line-height:1}
+.admin-chess-board button:nth-child(16n + 1),.admin-chess-board button:nth-child(16n + 3),.admin-chess-board button:nth-child(16n + 5),.admin-chess-board button:nth-child(16n + 7),.admin-chess-board button:nth-child(16n + 10),.admin-chess-board button:nth-child(16n + 12),.admin-chess-board button:nth-child(16n + 14),.admin-chess-board button:nth-child(16n + 16){background:#eeeed2}
+.admin-chess-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.admin-chess-controls button{font-size:11px;padding:10px 12px}
+#admin-chess-info{font-size:12px;font-weight:800;color:#405236;text-align:center}
+#admin-chess-history{max-height:75px;overflow:auto;font-size:10px;line-height:1.6;color:#65745a;background:#edf0e5;padding:8px;border-radius:8px;overflow-wrap:anywhere}
+#admin-chess-note{text-align:center}
