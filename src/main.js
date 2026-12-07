@@ -13,6 +13,20 @@ const state = { leaderboard:[], online:[] };
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg, bad=false){const el=$('#toast');el.textContent=msg;el.className='toast show'+(bad?' bad':'');setTimeout(()=>el.className='toast',3200);}
 function points(n){return (Number(n||0)/1299*10).toFixed(2)}
+function offlineAgo(lastSeen){
+ if(!lastSeen)return 'không rõ lần cuối';
+ const ms=Math.max(0,Date.now()-new Date(lastSeen).getTime());
+ const mins=Math.floor(ms/60000);
+ if(mins<1)return 'vừa offline';
+ if(mins<60)return `${mins} phút trước`;
+ const hours=Math.floor(mins/60);
+ if(hours<24)return `${hours} giờ trước`;
+ const days=Math.floor(hours/24);
+ if(days<30)return `${days} ngày trước`;
+ const months=Math.floor(days/30);
+ if(months<12)return `${months} tháng trước`;
+ return `${Math.floor(days/365)} năm trước`;
+}
 function renderLogin(){
  $('#app').innerHTML=`<div class="login-wrap"><div class="meme-banner"><img src="/anh-dieu.webp" alt="Em xin quỳ xuống lạy anh Diệu một lạy"></div><div class="brand-mark">⚡ CNXHKH · ĐƯỜNG ĐUA 10 ĐIỂM</div><div class="hero"><div class="eyebrow">HỌC CÙNG NHAU · VƯỢT LÊN DẪN ĐẦU</div><h1>Chinh phục<br><span>10 điểm</span></h1><p>1.299 câu trắc nghiệm · 7 chương · Bảng xếp hạng trực tuyến</p><div class="hero-stats"><div><b>1.299</b><small>CÂU HỎI</small></div><div><b>07</b><small>CHƯƠNG</small></div><div><b>10.0</b><small>ĐIỂM MỤC TIÊU</small></div></div></div><form id="join-form" class="join-card"><label for="nickname">Tên hiển thị của m</label><input id="nickname" maxlength="20" minlength="2" placeholder="Ví dụ: Diệu PTIT" autocomplete="nickname" required/><button class="primary full" type="submit">Vào đường đua <span>→</span></button><div class="hint">Không cần email hay mật khẩu. Mỗi biệt danh chỉ được một người sử dụng.</div></form><div class="login-foot">Đua vui, học thật · Tôn trọng nhau · Cùng tiến bộ</div></div>`;
  $('#join-form').addEventListener('submit',join);
@@ -27,7 +41,7 @@ async function leave(){await supabase.auth.signOut();localStorage.removeItem('cn
 async function refreshLeaderboard(){
  const pageSize=1000;let all=[],from=0;
  while(true){
-  const {data,error}=await supabase.from('profiles').select('id,nickname,total_answered,correct_count').order('correct_count',{ascending:false}).order('total_answered',{ascending:false}).range(from,from+pageSize-1);
+  const {data,error}=await supabase.from('profiles').select('id,nickname,total_answered,correct_count,last_seen').order('correct_count',{ascending:false}).order('total_answered',{ascending:false}).range(from,from+pageSize-1);
   if(error){console.error(error);return;}
   all=all.concat(data||[]);
   if(!data||data.length<pageSize)break;
@@ -46,20 +60,20 @@ function renderLeaderboard(){
    const pct=Math.min(94,Math.max(2,Number(p.total_answered||0)/1299*94));
    const lane=['lane-sun','lane-sky','lane-rose','lane-leaf','lane-violet'][i];
    const duck=['🦆','🐤','🦆','🐥','🦆'][i];
-   const status=active?'ĐANG ĐUA':'ĐANG NGHỈ';
+   const status=active?'ĐANG ĐUA':`OFFLINE · ${offlineAgo(p.last_seen)}`;
    return `<div class="duck-lane ${lane} ${active?'racer-online':'racer-resting'}">
     <div class="duck-lane-info"><div class="duck-player"><span class="duck-rank">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]}</span><b>${escapeHtml(p.nickname)}${p.id===user.id?' · BẠN':''}</b></div><div class="duck-status"><i></i>${status} · ${p.total_answered}/1.299</div></div>
     <div class="duck-river"><div class="river-ripple"></div><div class="river-progress" style="width:${pct}%"></div><span class="duck-racer" style="left:${pct}%">${duck}<small>${escapeHtml((p.nickname||'?').slice(0,1).toUpperCase())}</small></span><span class="duck-finish">🏁</span></div>
    </div>`;
   }).join('')+'<div class="race-legend"><span>🦆 Đang online: tiếp tục bơi</span><span>💤 Offline: nghỉ tại chỗ</span></div>';
  }
- el.innerHTML=state.leaderboard.map((p,i)=>`<div class="leader-row ${p.id===user.id?'mine':''}"><div class="rank ${i<3?'top-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1).padStart(2,'0')}</div><div class="leader-name"><b>${escapeHtml(p.nickname)} ${p.id===user.id?'<small>BẠN</small>':''}</b><span>${p.correct_count} đúng · ${p.total_answered} đã làm · ${onlineIds.has(p.id)?'Đang đua':'Đang nghỉ'}</span></div><div class="leader-score"><b>${points(p.correct_count)}</b><small>/10</small></div></div>`).join('');
+ el.innerHTML=state.leaderboard.map((p,i)=>`<div class="leader-row ${p.id===user.id?'mine':''}"><div class="rank ${i<3?'top-rank':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1).padStart(2,'0')}</div><div class="leader-name"><b>${escapeHtml(p.nickname)} ${p.id===user.id?'<small>BẠN</small>':''}</b><span>${p.correct_count} đúng · ${p.total_answered} đã làm · ${onlineIds.has(p.id)?'Đang đua':`Offline · ${offlineAgo(p.last_seen)}`}</span></div><div class="leader-score"><b>${points(p.correct_count)}</b><small>/10</small></div></div>`).join('');
 }
 function startPresence(){
  presenceChannel=supabase.channel('cnxkhh-study-room',{config:{presence:{key:user.id}}});
  presenceChannel.on('presence',{event:'sync'},()=>{renderPresence();renderLeaderboard();}).subscribe(async status=>{if(status==='SUBSCRIBED'){await presenceChannel.track({user_id:user.id,nickname:profile.nickname,online_at:new Date().toISOString()});renderPresence();}});
  const pulse=async()=>{if(document.visibilityState==='visible'){await supabase.rpc('touch_presence');if(presenceChannel)await presenceChannel.track({user_id:user.id,nickname:profile.nickname,online_at:new Date().toISOString()});renderLeaderboard();}};
- presenceTimer=setInterval(pulse,45000);document.addEventListener('visibilitychange',pulse);
+ presenceTimer=setInterval(pulse,45000);setInterval(()=>{if(document.visibilityState==='visible')refreshLeaderboard();},60000);document.addEventListener('visibilitychange',pulse);
  supabase.channel('leaderboard-changes').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},refreshLeaderboard).subscribe();
 }
 function renderPresence(){const el=$('#online-list');if(!el||!presenceChannel)return;const raw=presenceChannel.presenceState();const unique=new Map();Object.values(raw).flat().forEach(p=>{if(p.user_id)unique.set(p.user_id,p.nickname)});state.online=[...unique.entries()].map(([id,nickname])=>({id,nickname}));$('#online-count').textContent=state.online.length;renderLeaderboard();el.innerHTML=state.online.length?state.online.map(p=>`<div class="online-person"><span class="avatar">${escapeHtml((p.nickname||'?').slice(0,1).toUpperCase())}</span><b>${escapeHtml(p.nickname)}</b>${p.id===user.id?'<small>m</small>':''}<i></i></div>`).join(''):'<div class="empty">Chưa có ai online khác.</div>';}
