@@ -37,7 +37,7 @@ begin
   values(v_user, p_game, p_value)
   on conflict (participant_id, game_key) do update
     set best_value = excluded.best_value, updated_at = now()
-    where (p_game in ('2048','snake') and excluded.best_value > game_records.best_value)
+    where (p_game in ('2048','snake','football','casino') and excluded.best_value > game_records.best_value)
        or (p_game in ('memory','reaction') and excluded.best_value < game_records.best_value);
   get diagnostics v_changed = row_count;
 
