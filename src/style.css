@@ -722,3 +722,9 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 /* Dedicated memorization-question practice */
 .memory-retry{background:linear-gradient(135deg,#6356c9,#8c73e8)!important;color:#fff!important;border-color:#7665d5!important;}
 #memory-category{border-color:#8d80dc;background:#f7f5ff;}
+
+
+/* Live correct-answer streak beside online learners */
+.online-streak{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:3px 7px;border-radius:999px;background:linear-gradient(135deg,#fff1c2,#ffe0a0);color:#99520b;font-size:11px;font-weight:850;white-space:nowrap;box-shadow:0 1px 5px #d98a2530;animation:streak-pop .28s ease-out;}
+@keyframes streak-pop{0%{transform:scale(.75);opacity:.35}100%{transform:scale(1);opacity:1}}
+.online-person{flex-wrap:wrap;}
