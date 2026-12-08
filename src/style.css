@@ -717,3 +717,8 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .casino-ranking-title .casino-disclaimer{margin-bottom:8px;}
 .casino-player-ranking-top .game-leaderboard{min-height:54px;}
 @media(max-width:700px){.casino-player-ranking-top{padding:12px}.casino-ranking-title{align-items:center}}
+
+
+/* Dedicated memorization-question practice */
+.memory-retry{background:linear-gradient(135deg,#6356c9,#8c73e8)!important;color:#fff!important;border-color:#7665d5!important;}
+#memory-category{border-color:#8d80dc;background:#f7f5ff;}
