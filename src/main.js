@@ -254,7 +254,7 @@ function renderLeaderboard(){
  const onlineIds=new Set((state.online||[]).map(p=>p.id));
  if(track){
   track.innerHTML=top.map((p,i)=>{
-   const active=onlineIds.has(p.id);
+   const lastSeenMs=p.last_seen?Date.now()-new Date(p.last_seen).getTime():Infinity;const active=onlineIds.has(p.id)||(Number.isFinite(lastSeenMs)&&lastSeenMs>=-30000&&lastSeenMs<120000);
    const pct=Math.min(94,Math.max(2,Number(p.total_answered||0)/1299*94));
    const lane=['lane-sun','lane-sky','lane-rose','lane-leaf','lane-violet'][i];
    const duck=['🦆','🐤','🦆','🐥','🦆'][i];
