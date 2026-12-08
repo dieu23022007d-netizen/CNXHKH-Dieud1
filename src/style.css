@@ -728,3 +728,14 @@ body.games-open #lb-casino,body.games-open .casino-footnote{display:block!import
 .online-streak{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:3px 7px;border-radius:999px;background:linear-gradient(135deg,#fff1c2,#ffe0a0);color:#99520b;font-size:11px;font-weight:850;white-space:nowrap;box-shadow:0 1px 5px #d98a2530;animation:streak-pop .28s ease-out;}
 @keyframes streak-pop{0%{transform:scale(.75);opacity:.35}100%{transform:scale(1);opacity:1}}
 .online-person{flex-wrap:wrap;}
+
+
+/* Quiet global streak celebration: fixed corner toast, never blocks the quiz */
+.global-streak-stack{position:fixed;z-index:9998;top:18px;right:18px;width:min(340px,calc(100vw - 28px));display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.global-streak-toast{display:flex;align-items:center;gap:12px;padding:12px 15px;border:1px solid #f2d28a;border-radius:15px;background:rgba(255,251,235,.97);box-shadow:0 8px 28px #172a2230;opacity:0;transform:translateX(24px);transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(8px);}
+.global-streak-toast.show{opacity:1;transform:translateX(0);}
+.global-streak-fire{font-size:27px;line-height:1;}
+.global-streak-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.global-streak-copy b{font-size:12px;letter-spacing:.04em;color:#965b0b;}
+.global-streak-copy span{font-size:12px;color:#64543b;overflow-wrap:anywhere;}
+@media(max-width:600px){.global-streak-stack{top:10px;right:10px;width:min(300px,calc(100vw - 20px));}.global-streak-toast{padding:9px 11px;}}
